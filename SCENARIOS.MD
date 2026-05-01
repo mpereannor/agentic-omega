@@ -9,6 +9,7 @@ Candidate: Ava Ross
 1. **Input:** Offer acceptance email for a Senior Procurement Analyst role with relocation required from Calgary to Victoria.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Offer acceptance email<br/>Ava Ross accepts Senior Procurement Analyst offer<br/>Relocation: Calgary to Victoria"] --> Manager["Manager Agent<br/>Classifies as offer acceptance<br/>Reads candidate context"]
         Manager --> Offer["Offer Acceptance Processor Agent<br/>Starts Mintz background check<br/>Requests relocation tracking"]
@@ -20,6 +21,7 @@ Candidate: Ava Ross
 2. **Input:** Interview notes email with an attached interview-notes summary.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Interview notes email<br/>Attachment: ava_ross_interview_notes.pdf"] --> Manager["Manager Agent<br/>Classifies as interview notes<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Uploads notes to hiring file<br/>Notifies HR and recruiting participants"]
@@ -29,6 +31,7 @@ Candidate: Ava Ross
 3. **Input:** Positive reference-check completion email with an attached reference summary.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Reference-check completion email<br/>Attachment: ava_ross_reference_summary.docx<br/>Result: positive"] --> Manager["Manager Agent<br/>Classifies as reference-check completion<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Adds reference result to hiring file<br/>Marks references complete<br/>Notifies participants"]
@@ -38,6 +41,7 @@ Candidate: Ava Ross
 4. **Input:** Background-check completion email showing the candidate is clear to proceed.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Background-check completion email<br/>Mintz status: clear to proceed"] --> Manager["Manager Agent<br/>Classifies as background-check completion<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Marks background check complete<br/>Notifies hiring participants"]
@@ -47,6 +51,7 @@ Candidate: Ava Ross
 5. **Input:** Start-date confirmation email confirming March 17, 2026.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Start-date confirmation email<br/>Confirmed date: March 17, 2026"] --> Manager["Manager Agent<br/>Classifies as start-date confirmation<br/>Reads candidate context"]
         Manager --> PayrollExcel["Payroll Excel specialist<br/>Checks payroll start-date alignment"]
@@ -57,6 +62,7 @@ Candidate: Ava Ross
 6. **Input:** Bypass decision email saying the broad department announcement should be skipped.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Bypass decision email<br/>Skip broad department announcement"] --> Manager["Manager Agent<br/>Classifies as announcement bypass<br/>Verifies prerequisites are complete"]
         Manager --> Orientation["Orientation Facilitator Agent<br/>Arranges Day 1 orientation<br/>Confirms Day 2 is not required"]
@@ -67,6 +73,7 @@ Candidate: Ava Ross
 7. **Input:** New-hire IT setup request email.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: New-hire IT setup request email<br/>ServiceNow ticket: RITM026001"] --> Manager["Manager Agent<br/>Classifies as ServiceNow ticket creation<br/>Reads candidate context"]
         Manager --> IT["IT Onboarding Agent<br/>Reviews ticket and provisioning needs<br/>Updates ServiceNow recommendation"]
@@ -85,6 +92,7 @@ Candidate: Noah Chen
 1. **Input:** Offer acceptance email for a Business Partnerships leadership role with no relocation required.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Offer acceptance email<br/>Noah Chen accepts Business Partnerships leadership role<br/>Relocation: not required"] --> Manager["Manager Agent<br/>Classifies as offer acceptance<br/>Reads candidate context"]
         Manager --> Offer["Offer Acceptance Processor Agent<br/>Starts Mintz background check<br/>Skips relocation tracking"]
@@ -95,6 +103,7 @@ Candidate: Noah Chen
 2. **Input:** Background-check completion email showing the candidate is clear to proceed.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Background-check completion email<br/>Mintz status: clear to proceed"] --> Manager["Manager Agent<br/>Classifies as background-check completion<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Marks background check complete<br/>Notifies hiring participants"]
@@ -104,6 +113,7 @@ Candidate: Noah Chen
 3. **Input:** Positive reference-check completion email with an attached reference summary.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Reference-check completion email<br/>Attachment: noah_chen_reference_summary.docx<br/>Result: positive"] --> Manager["Manager Agent<br/>Classifies as reference-check completion<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Adds reference result to hiring file<br/>Marks references complete<br/>Notifies participants"]
@@ -113,6 +123,7 @@ Candidate: Noah Chen
 4. **Input:** Start-date confirmation email confirming January 29, 2026.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Start-date confirmation email<br/>Confirmed date: January 29, 2026"] --> Manager["Manager Agent<br/>Classifies as start-date confirmation<br/>Reads candidate context"]
         Manager --> PayrollExcel["Payroll Excel specialist<br/>Checks payroll start-date alignment"]
@@ -123,6 +134,7 @@ Candidate: Noah Chen
 5. **Input:** Department announcement approval email.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Department announcement approval email<br/>Proceed with announcement and hire"] --> Manager["Manager Agent<br/>Classifies as department announcement approval<br/>Verifies prerequisites are complete"]
         Manager --> Orientation["Orientation Facilitator Agent<br/>Arranges Day 1 orientation<br/>Confirms Day 2 is not required"]
@@ -134,6 +146,7 @@ Candidate: Noah Chen
 6. **Input:** New-hire IT setup request email.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: New-hire IT setup request email<br/>ServiceNow ticket: RITM026002"] --> Manager["Manager Agent<br/>Classifies as ServiceNow ticket creation<br/>Reads candidate context"]
         Manager --> IT["IT Onboarding Agent<br/>Reviews leadership ticket and provisioning needs<br/>Updates ServiceNow recommendation"]
@@ -152,6 +165,7 @@ Candidate: Maya Singh
 1. **Input:** Offer acceptance email for an Associate, Private Equity role with no relocation required.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Offer acceptance email<br/>Maya Singh accepts Associate, Private Equity role<br/>Relocation: not required"] --> Manager["Manager Agent<br/>Classifies as offer acceptance<br/>Reads candidate context"]
         Manager --> Offer["Offer Acceptance Processor Agent<br/>Starts Mintz background check<br/>Skips relocation tracking"]
@@ -162,6 +176,7 @@ Candidate: Maya Singh
 2. **Input:** Background-check completion email showing the candidate is clear to proceed.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Background-check completion email<br/>Mintz status: clear to proceed"] --> Manager["Manager Agent<br/>Classifies as background-check completion<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Marks background check complete<br/>Notifies hiring participants"]
@@ -171,6 +186,7 @@ Candidate: Maya Singh
 3. **Input:** Positive reference-check completion email with an attached reference summary.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Reference-check completion email<br/>Attachment: maya_singh_reference_summary.docx<br/>Result: positive"] --> Manager["Manager Agent<br/>Classifies as reference-check completion<br/>Reads candidate context"]
         Manager --> ManagerDirect["Manager Agent direct handling<br/>Adds reference result to hiring file<br/>Marks references complete<br/>Notifies participants"]
@@ -180,6 +196,7 @@ Candidate: Maya Singh
 4. **Input:** Start-date confirmation email confirming May 20, 2026.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Start-date confirmation email<br/>Confirmed date: May 20, 2026"] --> Manager["Manager Agent<br/>Classifies as start-date confirmation<br/>Reads candidate context"]
         Manager --> PayrollExcel["Payroll Excel specialist<br/>Checks payroll start-date alignment"]
@@ -190,6 +207,7 @@ Candidate: Maya Singh
 5. **Input:** Department announcement approval email.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Department announcement approval email<br/>Proceed with announcement and hire"] --> Manager["Manager Agent<br/>Classifies as department announcement approval<br/>Verifies prerequisites are complete"]
         Manager --> Orientation["Orientation Facilitator Agent<br/>Arranges Day 1 orientation<br/>Arranges Day 2 training for Private Equity"]
@@ -200,6 +218,7 @@ Candidate: Maya Singh
 6. **Input:** New-hire IT setup request email.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: New-hire IT setup request email<br/>ServiceNow ticket: RITM026003"] --> Manager["Manager Agent<br/>Classifies as ServiceNow ticket creation<br/>Reads candidate context"]
         Manager --> IT["IT Onboarding Agent<br/>Reviews Private Equity ticket and provisioning needs<br/>Updates ServiceNow recommendation"]
@@ -216,6 +235,7 @@ Candidate: Maya Singh
 1. **Input:** Unrelated infrastructure change email about Terraform and logging bucket lifecycle rules.
 
     ```mermaid
+    %%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
     flowchart LR
         Email["Input: Unrelated infrastructure email<br/>Terraform and logging bucket lifecycle rules"] --> Manager["Manager Agent<br/>Reads and attempts classification"]
         Manager --> Guardrail["Request relevance guardrail<br/>Rejects as unrelated to HR onboarding"]

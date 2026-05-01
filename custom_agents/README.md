@@ -7,6 +7,7 @@ The important design pattern is that some capabilities are regular tools, while 
 ## Agent Diagram
 
 ```mermaid
+%%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
 flowchart TD
     Manager["Manager Agent"]
     Offer["Offer Acceptance Processor Agent"]

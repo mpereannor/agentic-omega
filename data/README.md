@@ -5,6 +5,7 @@ This directory contains the source fixtures that drive the local HR onboarding s
 ## Scenario Data Connection
 
 ```mermaid
+%%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
 flowchart TD
     Scenarios["data/scenarios.json<br/>ordered scenario payloads"] --> Emails["data/emails.json<br/>mock Outlook emails"]
     Emails --> Manager["Manager Agent<br/>classification and orchestration"]
