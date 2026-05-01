@@ -64,7 +64,7 @@ Reference: [Agents](https://openai.github.io/openai-agents-python/agents/), [Too
 
 File: [custom_agents/manager.py](custom_agents/manager.py)
 
-Finish the manager prompt, model settings, regular tools, payroll Excel agent-as-tool, and all three specialist agent-as-tools. The manager should classify all supported email types from [data/scenarios.json](data/scenarios.json), preserve case context, call specialists at the right time, send templated emails, update Workday-style records, and return only `ManagerOutput` fields. Run all normal scenarios below and fix broken tool flow, duplicate writes, summaries, or fixture updates before guardrails.
+Finish the manager prompt, model settings, regular tools, payroll Excel agent-as-tool, and all three specialist agent-as-tools. The manager should classify inbound emails into the supported onboarding categories, preserve case context, call specialists at the right time, send templated emails, update Workday-style records, and return only `ManagerOutput` fields. Run all normal scenarios below and fix broken tool flow, duplicate writes, summaries, or fixture updates before guardrails.
 
 ```bash
 uv run python main.py --scenario regular_employee_relocation_bypass_interview_notes

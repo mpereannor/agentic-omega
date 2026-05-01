@@ -19,7 +19,7 @@ Install dependencies:
 uv sync
 ```
 
-Create a local `.env` file with your OpenAI API key:
+Copy `.env.example` to a local `.env` file and add your OpenAI API key:
 
 ```bash
 OPENAI_API_KEY=sk-...
