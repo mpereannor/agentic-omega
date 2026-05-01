@@ -35,6 +35,15 @@ Run the CLI against one of the provided scenarios:
 uv run python main.py --scenario <scenario_name>
 ```
 
+Run all four provided scenarios:
+
+```bash
+uv run python main.py --scenario regular_employee_relocation_bypass_interview_notes
+uv run python main.py --scenario manager_no_relocation_department_announcement
+uv run python main.py --scenario regular_employee_day2_training_department_announcement
+uv run python main.py --scenario request_relevance_guardrail_irrelevant_email
+```
+
 Run the CLI against one explicit payload:
 
 ```bash
