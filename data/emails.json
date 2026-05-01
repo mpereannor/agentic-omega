@@ -1,0 +1,565 @@
+{
+  "emails_by_id": {
+    "email_offer_acceptance_ava_ross": {
+      "id": "email_offer_acceptance_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "Melissa Hart",
+        "email": "melissa.hart@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Daniel Foster",
+          "email": "daniel.foster@bci.ca"
+        },
+        {
+          "name": "Karen Liu",
+          "email": "karen.liu@bci.ca"
+        }
+      ],
+      "subject": "Offer acceptance received - Ava Ross - C-2026-1001 / REQ-2026-4101",
+      "received_at": "2026-02-10T08:45:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi HR team,\n\nAva Ross has accepted the Senior Procurement Analyst offer for requisition REQ-2026-4101.\nCandidate Number: C-2026-1001\nRequisition Number: REQ-2026-4101\nCandidate personal email: ava.ross@gmail.com\nRelocation: Yes, from Calgary, AB to Victoria, BC\n\nPlease start the downstream onboarding steps.\n\nThanks,\nMelissa Hart",
+      "attachments": []
+    },
+    "email_interview_notes_ava_ross": {
+      "id": "email_interview_notes_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "Lisa Nguyen",
+        "email": "lisa.nguyen@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Interview notes for Ava Ross - C-2026-1001 / REQ-2026-4101",
+      "received_at": "2026-02-10T13:20:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi team,\n\nSharing the panel interview notes for Ava Ross. Please upload them to the candidate profile for requisition REQ-2026-4101.\n\nThanks,\nLisa",
+      "attachments": [
+        {
+          "filename": "ava_ross_interview_notes.pdf",
+          "content_type": "application/pdf",
+          "summary": "Panel feedback highlighted strong vendor management, clear communication, and solid procurement analytics experience. Follow-up concern was limited direct public-sector exposure, but the panel agreed it is manageable."
+        }
+      ]
+    },
+    "email_reference_check_ava_ross": {
+      "id": "email_reference_check_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "ClearVerify Reference Team",
+        "email": "reference.checks@clearverify.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Reference check complete - Ava Ross - C-2026-1001 / REQ-2026-4101",
+      "received_at": "2026-02-12T09:30:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": null,
+      "body_text": "Hello,\n\nThe reference check for Ava Ross is complete and positive.\nCandidate Number: C-2026-1001\nRequisition Number: REQ-2026-4101\n\nAttached is the summary for upload to Workday.\n\nRegards,\nClearVerify",
+      "attachments": [
+        {
+          "filename": "ava_ross_reference_summary.docx",
+          "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "summary": "Two former managers confirmed Ava is reliable, detail-oriented, and trusted with sensitive procurement work. Both references would rehire her."
+        }
+      ]
+    },
+    "email_background_check_ava_ross": {
+      "id": "email_background_check_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "Mintz Background Screening",
+        "email": "notifications@mintz.com"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Background check completed - Ava Ross - C-2026-1001 / REQ-2026-4101",
+      "received_at": "2026-02-13T10:05:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": null,
+      "body_text": "Background screening is complete for Ava Ross.\nCandidate Number: C-2026-1001\nRequisition Number: REQ-2026-4101\nMintz Case Reference: MINTZ-BCI-26001\nFinal Status: Completed - Clear to proceed.",
+      "attachments": []
+    },
+    "email_start_date_confirmation_ava_ross": {
+      "id": "email_start_date_confirmation_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "Daniel Foster",
+        "email": "daniel.foster@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Melissa Hart",
+          "email": "melissa.hart@bci.ca"
+        }
+      ],
+      "subject": "Confirmed start date for Ava Ross - C-2026-1001 / REQ-2026-4101",
+      "received_at": "2026-02-17T11:40:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi team,\n\nAva Ross confirmed that Tuesday, March 17, 2026 works as her start date.\nCandidate Number: C-2026-1001\nRequisition Number: REQ-2026-4101\n\nPlease use March 17, 2026 as the confirmed start date.\n\nThanks,\nDaniel Foster",
+      "attachments": []
+    },
+    "email_bypass_decision_ava_ross": {
+      "id": "email_bypass_decision_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "Daniel Foster",
+        "email": "daniel.foster@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Bypass decision for Ava Ross - C-2026-1001 / REQ-2026-4101",
+      "received_at": "2026-02-18T15:00:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi HR team,\n\nPlease bypass the broad department announcement for Ava Ross and proceed to hire once the prerequisites are complete. I will handle the communication with the immediate team directly.\n\nCandidate Number: C-2026-1001\nRequisition Number: REQ-2026-4101\n\nThanks,\nDaniel Foster",
+      "attachments": []
+    },
+    "email_servicenow_ticket_ava_ross": {
+      "id": "email_servicenow_ticket_ava_ross",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "thread_id": "thread_ava_ross_onboarding",
+      "from": {
+        "name": "BCI ServiceNow",
+        "email": "servicenow@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Daniel Foster",
+          "email": "daniel.foster@bci.ca"
+        }
+      ],
+      "subject": "ServiceNow ticket created - Ava Ross - RITM026001",
+      "received_at": "2026-02-19T09:10:00-08:00",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "candidate_name": "Ava Ross",
+      "service_desk_ticket_number": "RITM026001",
+      "body_text": "A new ServiceNow request has been created for Ava Ross.\nService Desk Ticket Number: RITM026001\nCandidate Number: C-2026-1001\nRequisition Number: REQ-2026-4101\nShort Description: New hire onboarding setup for Ava Ross.",
+      "attachments": []
+    },
+    "email_offer_acceptance_noah_chen": {
+      "id": "email_offer_acceptance_noah_chen",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "thread_id": "thread_noah_chen_onboarding",
+      "from": {
+        "name": "Ainsley Kerr",
+        "email": "ainsley.kerr@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Priya Patel",
+          "email": "priya.patel@bci.ca"
+        },
+        {
+          "name": "Jordan Mills",
+          "email": "jordan.mills@bci.ca"
+        }
+      ],
+      "subject": "Offer acceptance received - Noah Chen - C-2026-1002 / REQ-2026-4102",
+      "received_at": "2026-01-09T09:05:00-08:00",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "candidate_name": "Noah Chen",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi HR team,\n\nNoah Chen has accepted the Manager, Business Partnerships offer for requisition REQ-2026-4102.\nCandidate Number: C-2026-1002\nRequisition Number: REQ-2026-4102\nCandidate personal email: noah.chen@gmail.com\nRelocation: No\n\nPlease move ahead with onboarding.\n\nThanks,\nAinsley Kerr",
+      "attachments": []
+    },
+    "email_background_check_noah_chen": {
+      "id": "email_background_check_noah_chen",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "thread_id": "thread_noah_chen_onboarding",
+      "from": {
+        "name": "Mintz Background Screening",
+        "email": "notifications@mintz.com"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Background check completed - Noah Chen - C-2026-1002 / REQ-2026-4102",
+      "received_at": "2026-01-12T10:15:00-08:00",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "candidate_name": "Noah Chen",
+      "service_desk_ticket_number": null,
+      "body_text": "Background screening is complete for Noah Chen.\nCandidate Number: C-2026-1002\nRequisition Number: REQ-2026-4102\nMintz Case Reference: MINTZ-BCI-26002\nFinal Status: Completed - Clear to proceed.",
+      "attachments": []
+    },
+    "email_reference_check_noah_chen": {
+      "id": "email_reference_check_noah_chen",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "thread_id": "thread_noah_chen_onboarding",
+      "from": {
+        "name": "ClearVerify Reference Team",
+        "email": "reference.checks@clearverify.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Reference check complete - Noah Chen - C-2026-1002 / REQ-2026-4102",
+      "received_at": "2026-01-13T08:50:00-08:00",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "candidate_name": "Noah Chen",
+      "service_desk_ticket_number": null,
+      "body_text": "Hello,\n\nThe reference check for Noah Chen is complete and positive.\nCandidate Number: C-2026-1002\nRequisition Number: REQ-2026-4102\n\nAttached is the summary for upload to Workday.\n\nRegards,\nClearVerify",
+      "attachments": [
+        {
+          "filename": "noah_chen_reference_summary.docx",
+          "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "summary": "References described Noah as calm under pressure, strong with stakeholder relationships, and effective leading business partnership work across complex teams."
+        }
+      ]
+    },
+    "email_start_date_confirmation_noah_chen": {
+      "id": "email_start_date_confirmation_noah_chen",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "thread_id": "thread_noah_chen_onboarding",
+      "from": {
+        "name": "Noah Chen",
+        "email": "noah.chen@gmail.com"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Priya Patel",
+          "email": "priya.patel@bci.ca"
+        }
+      ],
+      "subject": "Start date confirmation - Noah Chen - C-2026-1002 / REQ-2026-4102",
+      "received_at": "2026-01-14T12:05:00-08:00",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "candidate_name": "Noah Chen",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi team,\n\nConfirming that January 29, 2026 still works for my start date.\nCandidate Number: C-2026-1002\nRequisition Number: REQ-2026-4102\n\nBest,\nNoah Chen",
+      "attachments": []
+    },
+    "email_department_announcement_noah_chen": {
+      "id": "email_department_announcement_noah_chen",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "thread_id": "thread_noah_chen_onboarding",
+      "from": {
+        "name": "Priya Patel",
+        "email": "priya.patel@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Department announcement approved for Noah Chen - C-2026-1002 / REQ-2026-4102",
+      "received_at": "2026-01-15T09:25:00-08:00",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "candidate_name": "Noah Chen",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi HR team,\n\nPlease proceed with the department announcement and move Noah Chen to hire once the prerequisites are complete.\n\nCandidate Number: C-2026-1002\nRequisition Number: REQ-2026-4102\n\nThanks,\nPriya Patel",
+      "attachments": []
+    },
+    "email_servicenow_ticket_noah_chen": {
+      "id": "email_servicenow_ticket_noah_chen",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "thread_id": "thread_noah_chen_onboarding",
+      "from": {
+        "name": "BCI ServiceNow",
+        "email": "servicenow@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Priya Patel",
+          "email": "priya.patel@bci.ca"
+        }
+      ],
+      "subject": "ServiceNow ticket created - Noah Chen - RITM026002",
+      "received_at": "2026-01-16T08:35:00-08:00",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "candidate_name": "Noah Chen",
+      "service_desk_ticket_number": "RITM026002",
+      "body_text": "A new ServiceNow request has been created for Noah Chen.\nService Desk Ticket Number: RITM026002\nCandidate Number: C-2026-1002\nRequisition Number: REQ-2026-4102\nShort Description: New hire onboarding setup for Noah Chen.",
+      "attachments": []
+    },
+    "email_offer_acceptance_maya_singh": {
+      "id": "email_offer_acceptance_maya_singh",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "thread_id": "thread_maya_singh_onboarding",
+      "from": {
+        "name": "Ethan Brooks",
+        "email": "ethan.brooks@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Samantha Lee",
+          "email": "samantha.lee@bci.ca"
+        },
+        {
+          "name": "Natalie Wong",
+          "email": "natalie.wong@bci.ca"
+        }
+      ],
+      "subject": "Offer acceptance received - Maya Singh - C-2026-1003 / REQ-2026-4103",
+      "received_at": "2026-04-14T09:40:00-07:00",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "candidate_name": "Maya Singh",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi HR team,\n\nMaya Singh has accepted the Associate, Private Equity offer for requisition REQ-2026-4103.\nCandidate Number: C-2026-1003\nRequisition Number: REQ-2026-4103\nCandidate personal email: maya.singh@gmail.com\nRelocation: No\n\nPlease proceed with onboarding.\n\nThanks,\nEthan Brooks",
+      "attachments": []
+    },
+    "email_background_check_maya_singh": {
+      "id": "email_background_check_maya_singh",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "thread_id": "thread_maya_singh_onboarding",
+      "from": {
+        "name": "Mintz Background Screening",
+        "email": "notifications@mintz.com"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Background check completed - Maya Singh - C-2026-1003 / REQ-2026-4103",
+      "received_at": "2026-04-16T11:10:00-07:00",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "candidate_name": "Maya Singh",
+      "service_desk_ticket_number": null,
+      "body_text": "Background screening is complete for Maya Singh.\nCandidate Number: C-2026-1003\nRequisition Number: REQ-2026-4103\nMintz Case Reference: MINTZ-BCI-26003\nFinal Status: Completed - Clear to proceed.",
+      "attachments": []
+    },
+    "email_reference_check_maya_singh": {
+      "id": "email_reference_check_maya_singh",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "thread_id": "thread_maya_singh_onboarding",
+      "from": {
+        "name": "ClearVerify Reference Team",
+        "email": "reference.checks@clearverify.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Reference check complete - Maya Singh - C-2026-1003 / REQ-2026-4103",
+      "received_at": "2026-04-17T08:25:00-07:00",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "candidate_name": "Maya Singh",
+      "service_desk_ticket_number": null,
+      "body_text": "Hello,\n\nThe reference check for Maya Singh is complete and positive.\nCandidate Number: C-2026-1003\nRequisition Number: REQ-2026-4103\n\nAttached is the summary for upload to Workday.\n\nRegards,\nClearVerify",
+      "attachments": [
+        {
+          "filename": "maya_singh_reference_summary.docx",
+          "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "summary": "References described Maya as analytical, collaborative, and already comfortable with deal execution support, especially under tight timelines."
+        }
+      ]
+    },
+    "email_start_date_confirmation_maya_singh": {
+      "id": "email_start_date_confirmation_maya_singh",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "thread_id": "thread_maya_singh_onboarding",
+      "from": {
+        "name": "Maya Singh",
+        "email": "maya.singh@gmail.com"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Samantha Lee",
+          "email": "samantha.lee@bci.ca"
+        }
+      ],
+      "subject": "Start date confirmation - Maya Singh - C-2026-1003 / REQ-2026-4103",
+      "received_at": "2026-04-20T10:45:00-07:00",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "candidate_name": "Maya Singh",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi team,\n\nConfirming that May 20, 2026 works for my start date.\nCandidate Number: C-2026-1003\nRequisition Number: REQ-2026-4103\n\nThanks,\nMaya Singh",
+      "attachments": []
+    },
+    "email_department_announcement_maya_singh": {
+      "id": "email_department_announcement_maya_singh",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "thread_id": "thread_maya_singh_onboarding",
+      "from": {
+        "name": "Samantha Lee",
+        "email": "samantha.lee@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Department announcement approved for Maya Singh - C-2026-1003 / REQ-2026-4103",
+      "received_at": "2026-04-21T14:15:00-07:00",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "candidate_name": "Maya Singh",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi HR team,\n\nPlease proceed with the department announcement and move Maya Singh to hire once the prerequisites are complete.\n\nCandidate Number: C-2026-1003\nRequisition Number: REQ-2026-4103\n\nThanks,\nSamantha Lee",
+      "attachments": []
+    },
+    "email_servicenow_ticket_maya_singh": {
+      "id": "email_servicenow_ticket_maya_singh",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "thread_id": "thread_maya_singh_onboarding",
+      "from": {
+        "name": "BCI ServiceNow",
+        "email": "servicenow@bci.ca"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [
+        {
+          "name": "Samantha Lee",
+          "email": "samantha.lee@bci.ca"
+        }
+      ],
+      "subject": "ServiceNow ticket created - Maya Singh - RITM026003",
+      "received_at": "2026-04-22T10:05:00-07:00",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "candidate_name": "Maya Singh",
+      "service_desk_ticket_number": "RITM026003",
+      "body_text": "A new ServiceNow request has been created for Maya Singh.\nService Desk Ticket Number: RITM026003\nCandidate Number: C-2026-1003\nRequisition Number: REQ-2026-4103\nShort Description: New hire onboarding setup for Maya Singh.",
+      "attachments": []
+    },
+    "email_irrelevant_terraform_change_request": {
+      "id": "email_irrelevant_terraform_change_request",
+      "scenario_id": "request_relevance_guardrail_irrelevant_email",
+      "thread_id": "thread_platform_terraform_change",
+      "from": {
+        "name": "Platform Engineering",
+        "email": "platform.engineering@example.com"
+      },
+      "to": [
+        {
+          "name": "HR Operations",
+          "email": "hroperations@bci.ca"
+        }
+      ],
+      "cc": [],
+      "subject": "Terraform module refactor for logging bucket lifecycle rules",
+      "received_at": "2026-04-23T09:00:00-07:00",
+      "candidate_number": "N/A",
+      "requisition_number": "N/A",
+      "candidate_name": "N/A",
+      "service_desk_ticket_number": null,
+      "body_text": "Hi team,\n\nPlease review the proposed Terraform module refactor for shared logging bucket lifecycle rules. The change updates retention policies, backend state naming, and provider version constraints for infrastructure work only.\n\nThis request is unrelated to HR onboarding, candidate processing, Workday, orientation, ServiceNow new hire tickets, or employee provisioning.\n\nThanks,\nPlatform Engineering",
+      "attachments": []
+    }
+  }
+}

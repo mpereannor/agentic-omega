@@ -1,0 +1,85 @@
+{
+  "tickets_by_number": {
+    "RITM026001": {
+      "ticket_number": "RITM026001",
+      "scenario_id": "regular_employee_relocation_bypass_interview_notes",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "opened_at": "2026-02-19T09:10:00-08:00",
+      "state": "Open",
+      "request_type": "New Hire Setup",
+      "short_description": "New hire onboarding setup for Ava Ross",
+      "description": "Provisioning request for Ava Ross, Senior Procurement Analyst, Finance - Procurement. Candidate Number: C-2026-1001. Requisition Number: REQ-2026-4101. Hiring manager: Daniel Foster.",
+      "assignment_group": "Service Desk",
+      "requested_for": {
+        "name": "Ava Ross"
+      },
+      "requester": {
+        "name": "Daniel Foster",
+        "email": "daniel.foster@bci.ca"
+      },
+      "current_comments": [
+        {
+          "author": "Daniel Foster",
+          "timestamp": "2026-02-19T09:12:00-08:00",
+          "text": "Please add standard new hire provisioning guidance for this Finance - Procurement role."
+        }
+      ],
+      "existing_recommendation_block": null
+    },
+    "RITM026002": {
+      "ticket_number": "RITM026002",
+      "scenario_id": "manager_no_relocation_department_announcement",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "opened_at": "2026-01-16T08:35:00-08:00",
+      "state": "Open",
+      "request_type": "New Hire Setup",
+      "short_description": "New hire onboarding setup for Noah Chen",
+      "description": "Provisioning request for Noah Chen, Manager, Business Partnerships, Human Resources - Business Partnerships. Candidate Number: C-2026-1002. Requisition Number: REQ-2026-4102. Hiring manager: Priya Patel.",
+      "assignment_group": "Service Desk",
+      "requested_for": {
+        "name": "Noah Chen"
+      },
+      "requester": {
+        "name": "Priya Patel",
+        "email": "priya.patel@bci.ca"
+      },
+      "current_comments": [
+        {
+          "author": "Priya Patel",
+          "timestamp": "2026-01-16T08:40:00-08:00",
+          "text": "Please recommend the manager provisioning package and confirm whether a mobile phone is standard for this role."
+        }
+      ],
+      "existing_recommendation_block": null
+    },
+    "RITM026003": {
+      "ticket_number": "RITM026003",
+      "scenario_id": "regular_employee_day2_training_department_announcement",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "opened_at": "2026-04-22T10:05:00-07:00",
+      "state": "Open",
+      "request_type": "New Hire Setup",
+      "short_description": "New hire onboarding setup for Maya Singh",
+      "description": "Provisioning request for Maya Singh, Associate, Private Equity, Private Equity. Candidate Number: C-2026-1003. Requisition Number: REQ-2026-4103. Hiring manager: Samantha Lee.",
+      "assignment_group": "Service Desk",
+      "requested_for": {
+        "name": "Maya Singh"
+      },
+      "requester": {
+        "name": "Samantha Lee",
+        "email": "samantha.lee@bci.ca"
+      },
+      "current_comments": [
+        {
+          "author": "Samantha Lee",
+          "timestamp": "2026-04-22T10:11:00-07:00",
+          "text": "Please provide onboarding recommendations for a Private Equity associate, including any standard mobile phone guidance."
+        }
+      ],
+      "existing_recommendation_block": null
+    }
+  }
+}

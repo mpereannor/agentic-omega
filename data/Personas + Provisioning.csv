@@ -1,0 +1,535 @@
+﻿Department,Persona ,Branch,Role(s),Base Package ,Specialized Hardware ,Mobile Phone ,Applications ,Support 
+HR,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+HR,Baseline BCI'er,Talent Management,"Technician
+Senior Advisor
+Manager
+Senior Manager",Standard Package,By Request,iPhone/Android (by request)​,"Standard Package + Trello + PowerBI
+",Standard Support 
+HR,Baseline BCI'er,Business Partnerships,"Technician
+Advisor
+Senior Advisor
+Senior Manager",Standard Package,By Request,iPhone/Android (by request)​,"Standard Package + Peakon + Workday Sandbox + Visier
+",Standard Support 
+HR,Baseline BCI'er,EE&I,"Technician
+Senior Advisor 
+Senior Manager",Standard Package,By Request,iPhone/Android (by request)​,Standard Package + BCI Studio + I2Pay + DocuSign,Standard Support 
+HR,Executive ,"HR General
+Business Partnerships",Vice President,Standard Package ,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package ,Standard Support
+HR,Executive ,HR General ,Executive Vice President,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package,VIP Support 
+CR&A,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ CR&A Apps
+ 
+CR&A Apps:
+Spyphone, Picharm","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+CR&A,Baseline BCI'er,Enterprise Risk Management ,"Director
+Manager
+Senior Analyst
+Coordinator",Standard Package,By Request,iPhone/Android (by request)​,Standard Package + CR&A Apps + Meltwater,Standard Support
+CR&A,Data Cruncher ,Internal Audit,Senior Data Analyst ,Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,Standard Package + Power User Package + CR&A Apps ,Standard Support 
+CR&A,Executive ,CR&A General,Senior Vice President & Chief Audit Executive ,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + CR&A Apps + Diligent + Email Delegation,VIP Support 
+CDO,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+CDO,Data Cruncher ,Data & Analytics,"Business Intelligence Engineer
+Data Engineer
+Manager
+Senior Director",Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,"Standard Package + Power User Package + D&A Apps
+
+D&A Apps:
+SQL, Azure Data Studio, Visual Studio Code, Github, Jira, Confluence, Claude",Standard Support 
+CDO,Technologist,Data & Analytics,Full Stack Engineer,Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,Standard Package + Power User Package + D&A Apps ,Standard Support 
+CDO,Executive ,CDO General,"Senior Vice President, Corporate Data & Operations",Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package ,VIP Support 
+Legal Affairs,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+Legal Affairs,Baseline BCI'er,Compliance,"Data Management Assistant
+Analyst / Senior Analyst
+Team Lead
+Manager
+Director",Standard Package,By Request,iPhone/Android (by request)​,"Standard Package + Compliance Apps
+
+Compliance Apps:
+Star Compliance Admin
+",Standard Support 
+Legal Affairs,Baseline BCI'er,Legal Affairs ,"Paralegal
+Senior Governance Paralegal
+Senior Paralegal",Standard Package ,By Request,iPhone/Android (by request)​,"Standard Package + Legal Affairs Apps
+
+Legal Affairs Apps: 
+Netdocuments, Litera Compare, Alexa Translations
+",Standard Support 
+Legal Affairs,Baseline BCI'er,"Legal Operations
+Legal Affairs","Technician
+Analyst
+Senior Solutions Specialist
+Manager
+Associate General Counsel 
+Counsel / Senior Counsel
+Senior Director & Associate General Counsel
+Senior Governance Counsel & Corporate Secretary ",Standard Package ,By Request,​iPhone/Android (standard)​,"Standard Package + Legal Affairs Apps
+",Standard Support
+Legal Affairs,Executive ,"Legal Affairs
+Compliance","Vice President & Chief Compliance Officer 
+Vice President, Legal & Deputy General Counsel - Capital Markets ",Standard Package,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + Legal Affairs Apps + Compliance Apps,Standard Support 
+Legal Affairs,Executive ,Legal Affairs General,Executive Vice President Legal Affairs & Chief Legal Officer,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + Legal Affairs Apps + Compliance Apps,VIP Support 
+Finance,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ Finance Apps
+
+Finance Apps:
+Simcorp, Python
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+Finance,Baseline BCI'er,All,"Manager
+Senior Manager
+Director 
+Senior Director",Standard Package,By Request,​iPhone/Android (standard)​,Standard Package + Finance Apps,Standard Support 
+Finance,Investment Professional,Tax (Deal Advisory),"Senior Associate
+Manager
+Senior Manager
+Associate Director
+Director",Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,Standard Package + Power User Package + Finance Apps,Standard Support 
+Finance,Executive ,Tax,Vice President,Standard Package,"Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + Power User Package + Finance Apps,Standard Support 
+Finance,Executive ,Finance General,Vice President,Standard Package,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package  + Finance Apps,Standard Support 
+Finance,Executive ,Finance General,Senior Vice President & Chief Financial Officer,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + Finance Apps,VIP Support 
+IO,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ IO Apps
+
+IO Apps: Simcorp
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+IO,Investment Professional ,All,"Analyst
+Senior Analyst
+Assoicate
+Team Lead
+Manager
+Senior Manager
+Principal
+Senior Principal
+Director
+Senior Director",Standard Package + Power User Package,By Request,iPhone/Android (by request)​,"Standard Package + Power User Package + IO Apps 
+",Standard Support 
+IO,Investment Professional ,"Trade Management
+","Analyst
+Senior Analyst
+Assoicate
+Team Lead
+Manager
+Senior Manager
+Director",Standard Package + Power User Package,By Request,iPhone/Android (by request)​,"Standard Package + Power User Package + IO Apps + Bloomberg AIM
+",Standard Support 
+IO,Investment Professional ,Derivatives ,"Associate
+Senior Associate
+Principal
+Director 
+",Standard Package + Power User Package,By Request,iPhone/Android (by request)​,Standard Package + Power User Package + Bloomberg AIM,Standard Support 
+IO,Data Cruncher,Financial Engineering,"Senior Analyst
+Associate
+Senior Associate
+Senior Principal",Standard Package + Power User Package,By Request,iPhone/Android (by request)​,"Standard Package + Power User Package + IO Apps 
+",Standard Support
+IO,Executive ,"Cash, Derivatives & Collateral",Vice President,Standard Package + Power User Package,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,"Standard Package + Power User Package + IO Apps 
+",Standard Support
+IO,Executive ,IO General,Senior Vice President,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package,VIP Support 
+CM&CI,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ CM&CI Apps
+
+CM&CI  Apps: Perplexity, Claude
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+CM&CI,Investment Professional ,All,"Principal
+Senior Principal
+Director
+Managing Director
+Senior Managing Director
+",Standard Package + Power User Package,"3 monitor configuration
+Bloomberg keyboard",iPhone/Android (by request)​,"Standard Package + CM&CI Apps + Power User Package + Bloomberg
+",Standard Support 
+CM&CI,Trader,Indexing & Trading,"Analyst
+Cross Asset Trader
+Senior Cross Asset Trader
+Senior Associate Portfolio Manager
+Head Trader",Standard Package + Power User Package + Desktop Device,"4 ultra wide monitor configuration
+Bloomberg keyboard
+Cloud 9 button and mic",iPhone/Android (by request)​,"Standard Package + CM&CI Apps + Power User Package + Bloomberg + Cloud 9
+",Standard Support 
+CM&CI,Data Cruncher,Active Internal Portfolio Management,Senior Analyst,Standard Package + Power User Package,Multi-monitor configuration (2-3),iPhone/Android (by request)​,Standard Package + CM&CI Apps + Power User Package + Visual Studio + Python,Standard Support 
+CM&CI,Investment Professional ,"Operations
+Active Equities & Partnership Portfolio
+ESG
+Private Debt
+Derivatives, Trading, & Indexing",Senior Managing Director,Standard Package + Power User Package,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,"Standard Package + CM&CI Apps + Power User Package + Bloomberg
+",Standard Support
+CM&CI,Executive ,CM&CI General,Executive Vice President,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + CM&CI Apps,VIP Support 
+ISR,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ ISR Apps
+ 
+ISR Apps:
+Satuit","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+ISR,Investment Professional,"Investment Risk
+Total Fund Management 
+Growth & Investment Solutions 
+Strategic Asset Allocation","Analyst
+Senior Analyst
+Associate
+Senior Associate
+Principal
+Manager
+Senior Manager
+Director 
+Senior Director",Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,Standard Package + Power User Package + ISR Apps + Bloomberg,Standard Support
+ISR,Data Cruncher ,Investment Risk,"Analyst
+Senior Analyst
+Associate
+Senior Associate
+Principal
+",Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,Standard Package + Power User Package + ISR Apps + SQL + Azure Data Studio + Github,Standard Support 
+ISR,Executive ,"Total Fund Management
+Stategic Asset Allocation",Vice President ,Standard Package + Power User Package ,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + ISR Apps,Standard Support 
+ISR,Executive ,"Investment Risk
+ISR General","Senior Vice President 
+Executive Vice President",Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + ISR Apps,VIP Support 
+PE,Baseline BCI'er,All,All,"Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X24” Monitors""","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",iPhone/Android (by request)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ PE Apps
+
+PE Apps:
+Pitchbook, Upslide
+","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+PE,Investment Professional,All,"Principal
+Senior Principal
+Director
+Managing Director
+Senior Managing Director",Standard Package + Power User Package ,By Request ,iPhone/Android (by request)​,Standard Package + Power User Package +PE Apps,Standard Support 
+PE,Data Cruncher ,PE General,Senior Data Analyst,Standard Package + Power User Package ,By Request,iPhone/Android (by request)​,"Standard Package + Power User Package + PE Apps
+",Standard Support 
+PE,Executive,BC NY USA LLC,Executive Vice President,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + PE Apps,VIP Support 
+IRR,Baseline BCI'er,All,"Administrative Assistant
+Senior Administrative Assistant
+Supervisor Business Administration & Executive Assistant to the EVP
+Junior Analyst
+Analyst
+Senior Manager","Standard Package:​
+
+X1 Carbon or Yoga​
+Wireless KB/Mouse​
+Wired or Wireless Headset​
+2X27” Monitors or 1x34"" Curved","By Request:​
+
+Ergonomic peripherals​
+Specialized keyboard/mouse​
+Specialized headsets (e.g. air pods)​
+Additional monitors​
+Teams desk phone​
+iPad/Stylus""",​iPhone/Android (standard)​,"Standard Package:​
+
+MS Office + 365​
+Copilot Web​
+Workday​
+Adobe Acrobat ​
+
+Other standard apps (i.e., Achievers, FT, Economist, Star Compliance, etc.)​
+
++ IRR Apps
+
+IRR Apps:
++ eFront, Win2PDF
++ FX Portal, eFront UAT, Bloomberg, Adobe Pro (IRR Portfolio Administration team only)","Standard Support:
+
+Walk-up, phone, email, Toro, Service Now
+8:00 am-5:00 pm UK, NY or Pacific time
+ After-hours emergency support 
+*EAs  receive VIP support"""""""
+IRR,Investment Professional,All,"Associate
+Analyst
+Senior Analyst
+Principal
+Senior Principal
+Director
+Senior Director
+Managing Director
+Senior Managing Director",Standard Package + Power User Package ,"By Request 
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + Power User Package + IRR Apps + Bloomberg + CapIQ,Standard Support 
+IRR,Executive,IRR General,Executive Vice President,Standard Package + iPad/Stylus,"Personal Office Microsoft Teams Room​
+
+Microsoft Teams Desk Phone (optional)​
+
+Portable accessories for travel",​iPhone/Android (standard)​,Standard Package + IRR Apps,VIP Support 

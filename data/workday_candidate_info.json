@@ -1,0 +1,151 @@
+{
+  "candidate_records_by_key": {
+    "C-2026-1001|REQ-2026-4101": {
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "first_name": "Ava",
+      "last_name": "Ross",
+      "candidate_name": "Ava Ross",
+      "date_of_hire": "2026-03-17",
+      "provisional_start_date": null,
+      "confirmed_start_date": "2026-03-17",
+      "job_title": "Senior Procurement Analyst",
+      "department_name": "Finance - Procurement",
+      "cost_center": "FIN-2410",
+      "office_location": "Victoria, BC",
+      "salary": 118000,
+      "salary_currency": "CAD",
+      "aip_percent": 12,
+      "ltip_percent": 0,
+      "job_category": "Corporate",
+      "job_level": "P4",
+      "is_manager": false,
+      "relocation_required": true,
+      "relocation_details": {
+        "relocation_allowance": 15000,
+        "base_city": "Calgary",
+        "base_province": "AB",
+        "home_status": "Own",
+        "family_accompanying": true
+      },
+      "on_call_status": "No",
+      "recruiter": {
+        "name": "Melissa Hart",
+        "email": "melissa.hart@bci.ca"
+      },
+      "manager": {
+        "name": "Daniel Foster",
+        "email": "daniel.foster@bci.ca"
+      },
+      "employee_personal_email": "ava.ross@gmail.com",
+      "bp_advisor": {
+        "name": "Karen Liu",
+        "email": "karen.liu@bci.ca"
+      },
+      "hr_technician": {
+        "name": "Sofia Meyer",
+        "email": "sofia.meyer@bci.ca"
+      },
+      "department_admin": {
+        "name": "Michelle Grant",
+        "email": "financeadmin@bci.ca"
+      },
+      "private_equity_hire": false,
+      "technology_hire": false
+    },
+    "C-2026-1002|REQ-2026-4102": {
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "first_name": "Noah",
+      "last_name": "Chen",
+      "candidate_name": "Noah Chen",
+      "date_of_hire": "2026-01-29",
+      "provisional_start_date": "2026-01-29",
+      "confirmed_start_date": "2026-01-29",
+      "job_title": "Manager, Business Partnerships",
+      "department_name": "Human Resources - Business Partnerships",
+      "cost_center": "HR-3300",
+      "office_location": "Victoria, BC",
+      "salary": 152000,
+      "salary_currency": "CAD",
+      "aip_percent": 18,
+      "ltip_percent": 10,
+      "job_category": "Management",
+      "job_level": "M2",
+      "is_manager": true,
+      "relocation_required": false,
+      "relocation_details": null,
+      "on_call_status": "No",
+      "recruiter": {
+        "name": "Ainsley Kerr",
+        "email": "ainsley.kerr@bci.ca"
+      },
+      "manager": {
+        "name": "Priya Patel",
+        "email": "priya.patel@bci.ca"
+      },
+      "employee_personal_email": "noah.chen@gmail.com",
+      "bp_advisor": {
+        "name": "Jordan Mills",
+        "email": "jordan.mills@bci.ca"
+      },
+      "hr_technician": {
+        "name": "Sofia Meyer",
+        "email": "sofia.meyer@bci.ca"
+      },
+      "department_admin": {
+        "name": "Leah Bennett",
+        "email": "hradmin@bci.ca"
+      },
+      "private_equity_hire": false,
+      "technology_hire": false
+    },
+    "C-2026-1003|REQ-2026-4103": {
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "first_name": "Maya",
+      "last_name": "Singh",
+      "candidate_name": "Maya Singh",
+      "date_of_hire": "2026-05-20",
+      "provisional_start_date": "2026-05-20",
+      "confirmed_start_date": "2026-05-20",
+      "job_title": "Associate, Private Equity",
+      "department_name": "Private Equity",
+      "cost_center": "PE-5200",
+      "office_location": "Victoria, BC",
+      "salary": 130000,
+      "salary_currency": "CAD",
+      "aip_percent": 15,
+      "ltip_percent": 5,
+      "job_category": "Investment",
+      "job_level": "P3",
+      "is_manager": false,
+      "relocation_required": false,
+      "relocation_details": null,
+      "on_call_status": "No",
+      "recruiter": {
+        "name": "Ethan Brooks",
+        "email": "ethan.brooks@bci.ca"
+      },
+      "manager": {
+        "name": "Samantha Lee",
+        "email": "samantha.lee@bci.ca"
+      },
+      "employee_personal_email": "maya.singh@gmail.com",
+      "bp_advisor": {
+        "name": "Natalie Wong",
+        "email": "natalie.wong@bci.ca"
+      },
+      "hr_technician": {
+        "name": "Sofia Meyer",
+        "email": "sofia.meyer@bci.ca"
+      },
+      "department_admin": {
+        "name": "Rina Cole",
+        "email": "peoperations@bci.ca"
+      },
+      "private_equity_hire": true,
+      "technology_hire": false
+    }
+  }
+}

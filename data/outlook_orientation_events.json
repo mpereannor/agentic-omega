@@ -1,0 +1,148 @@
+{
+  "events_by_id": {
+    "orientation_day1_2026_01_29": {
+      "id": "orientation_day1_2026_01_29",
+      "name": "Day 1 Orientation",
+      "source_sheet_name": "Jan 29 2026",
+      "start": "2026-01-29T09:00:00-08:00",
+      "end": "2026-01-29T12:00:00-08:00",
+      "location": "BCI Victoria HQ - Harbour Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 1 orientation roster for the Jan 29 2026 session. Add each new hire as Name | Job Title | Department | Office | Manager. Current roster: session currently has open capacity."
+    },
+    "orientation_day2_2026_01_30": {
+      "id": "orientation_day2_2026_01_30",
+      "name": "Day 2 Orientation",
+      "source_sheet_name": "Jan 29 2026",
+      "start": "2026-01-30T10:00:00-08:00",
+      "end": "2026-01-30T12:00:00-08:00",
+      "location": "BCI Victoria HQ - Douglas Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 2 training roster for eligible departments tied to the Jan 29 2026 orientation cycle. Add only employees from the required branch list."
+    },
+    "orientation_day1_2026_03_17": {
+      "id": "orientation_day1_2026_03_17",
+      "name": "Day 1 Orientation",
+      "source_sheet_name": "Mar 17 2026",
+      "start": "2026-03-17T09:00:00-07:00",
+      "end": "2026-03-17T12:00:00-07:00",
+      "location": "BCI Victoria HQ - Harbour Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 1 orientation roster for the Mar 17 2026 session. Add each new hire as Name | Job Title | Department | Office | Manager. Current roster: Alex Merrylees | PE-UK | Victoria | Manager: Claire Walsh; Tasha Gordon | IRR | Victoria | Manager: Colin Fraser; Ernestine Shin | HR | Victoria | Manager: Leah Bennett."
+    },
+    "orientation_day2_2026_03_18": {
+      "id": "orientation_day2_2026_03_18",
+      "name": "Day 2 Orientation",
+      "source_sheet_name": "Mar 17 2026",
+      "start": "2026-03-18T10:00:00-07:00",
+      "end": "2026-03-18T12:00:00-07:00",
+      "location": "BCI Victoria HQ - Douglas Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 2 training roster for eligible departments tied to the Mar 17 2026 orientation cycle. Current roster: Alex Merrylees | Private Equity | Manager: Claire Walsh."
+    },
+    "orientation_day1_2026_05_20": {
+      "id": "orientation_day1_2026_05_20",
+      "name": "Day 1 Orientation",
+      "source_sheet_name": "May 20 2026",
+      "start": "2026-05-20T09:00:00-07:00",
+      "end": "2026-05-20T12:00:00-07:00",
+      "location": "BCI Victoria HQ - Harbour Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 1 orientation roster for the May 20 2026 session. Add each new hire as Name | Job Title | Department | Office | Manager. Current roster: New hire - Director, Procurement | Finance | Victoria | Manager: Michelle Grant."
+    },
+    "orientation_day2_2026_05_21": {
+      "id": "orientation_day2_2026_05_21",
+      "name": "Day 2 Orientation",
+      "source_sheet_name": "May 20 2026",
+      "start": "2026-05-21T10:00:00-07:00",
+      "end": "2026-05-21T12:00:00-07:00",
+      "location": "BCI Victoria HQ - Douglas Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 2 training roster for eligible departments tied to the May 20 2026 orientation cycle. Current roster: Public Markets - Credit hold slot; Office of the COO hold slot."
+    },
+    "orientation_day1_2026_07_09": {
+      "id": "orientation_day1_2026_07_09",
+      "name": "Day 1 Orientation",
+      "source_sheet_name": "Jul 09 2026",
+      "start": "2026-07-09T09:00:00-07:00",
+      "end": "2026-07-09T12:00:00-07:00",
+      "location": "BCI Victoria HQ - Harbour Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 1 orientation roster for the Jul 09 2026 session. Add each new hire as Name | Job Title | Department | Office | Manager. Current roster: session currently has open capacity."
+    },
+    "orientation_day2_2026_07_10": {
+      "id": "orientation_day2_2026_07_10",
+      "name": "Day 2 Orientation",
+      "source_sheet_name": "Jul 09 2026",
+      "start": "2026-07-10T10:00:00-07:00",
+      "end": "2026-07-10T12:00:00-07:00",
+      "location": "BCI Victoria HQ - Douglas Room / Teams",
+      "organizer": {
+        "name": "People Operations",
+        "email": "peopleoperations@bci.ca"
+      },
+      "invitees": [
+        "peopleoperations@bci.ca",
+        "orientation@bci.ca",
+        "learning@bci.ca"
+      ],
+      "description": "BCI Day 2 training roster for eligible departments tied to the Jul 09 2026 orientation cycle. Add only employees from the required branch list."
+    }
+  }
+}

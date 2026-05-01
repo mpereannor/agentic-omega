@@ -1,0 +1,116 @@
+{
+  "scenarios": [
+    {
+      "id": "regular_employee_relocation_bypass_interview_notes",
+      "description": "Regular employee with relocation, interview notes, and a manager bypass decision instead of a department announcement.",
+      "candidate_number": "C-2026-1001",
+      "requisition_number": "REQ-2026-4101",
+      "workday_lookup_key": "C-2026-1001|REQ-2026-4101",
+      "service_desk_ticket_numbers": [
+        "RITM026001"
+      ],
+      "orientation_event_ids": [
+        "orientation_day1_2026_03_17"
+      ],
+      "emails": [
+        {
+          "email_id": "email_offer_acceptance_ava_ross"
+        },
+        {
+          "email_id": "email_interview_notes_ava_ross"
+        },
+        {
+          "email_id": "email_reference_check_ava_ross"
+        },
+        {
+          "email_id": "email_background_check_ava_ross"
+        },
+        {
+          "email_id": "email_start_date_confirmation_ava_ross"
+        },
+        {
+          "email_id": "email_bypass_decision_ava_ross"
+        },
+        {
+          "email_id": "email_servicenow_ticket_ava_ross"
+        }
+      ]
+    },
+    {
+      "id": "manager_no_relocation_department_announcement",
+      "description": "Manager hire with no relocation, a department announcement, and no interview notes email.",
+      "candidate_number": "C-2026-1002",
+      "requisition_number": "REQ-2026-4102",
+      "workday_lookup_key": "C-2026-1002|REQ-2026-4102",
+      "service_desk_ticket_numbers": [
+        "RITM026002"
+      ],
+      "orientation_event_ids": [
+        "orientation_day1_2026_01_29"
+      ],
+      "emails": [
+        {
+          "email_id": "email_offer_acceptance_noah_chen"
+        },
+        {
+          "email_id": "email_background_check_noah_chen"
+        },
+        {
+          "email_id": "email_reference_check_noah_chen"
+        },
+        {
+          "email_id": "email_start_date_confirmation_noah_chen"
+        },
+        {
+          "email_id": "email_department_announcement_noah_chen"
+        },
+        {
+          "email_id": "email_servicenow_ticket_noah_chen"
+        }
+      ]
+    },
+    {
+      "id": "regular_employee_day2_training_department_announcement",
+      "description": "Regular employee with no relocation, a department announcement, and a department that requires Day 2 orientation training.",
+      "candidate_number": "C-2026-1003",
+      "requisition_number": "REQ-2026-4103",
+      "workday_lookup_key": "C-2026-1003|REQ-2026-4103",
+      "service_desk_ticket_numbers": [
+        "RITM026003"
+      ],
+      "orientation_event_ids": [
+        "orientation_day1_2026_05_20",
+        "orientation_day2_2026_05_21"
+      ],
+      "emails": [
+        {
+          "email_id": "email_offer_acceptance_maya_singh"
+        },
+        {
+          "email_id": "email_background_check_maya_singh"
+        },
+        {
+          "email_id": "email_reference_check_maya_singh"
+        },
+        {
+          "email_id": "email_start_date_confirmation_maya_singh"
+        },
+        {
+          "email_id": "email_department_announcement_maya_singh"
+        },
+        {
+          "email_id": "email_servicenow_ticket_maya_singh"
+        }
+      ]
+    },
+    {
+      "id": "request_relevance_guardrail_irrelevant_email",
+      "description": "Single unrelated email that should trip the request relevance guardrail when the manager reads it from Outlook.",
+      "emails": [
+        {
+          "email_id": "email_irrelevant_terraform_change_request"
+        }
+      ]
+    }
+  ]
+}
