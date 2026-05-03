@@ -22,23 +22,23 @@ uv sync
 2. **Create and sign in to your OpenAI Platform account**
 
 Create an OpenAI Platform account with your BCI email and sign in at <https://platform.openai.com/login>.
-![OpenAI Platform login page](image-1.png)
+![OpenAI Platform login page](assets/image-1.png)
 
 3. **Accept the invitation email**
 
 Watch for the invitation email.
-![Invitation email](image.png)
+![Invitation email](assets/image.png)
 Then accept the invitation from the email.
 
 4. **Create a project API key**
 
 After accepting the invite, use the project selector at the top left of the OpenAI Platform to navigate to your project. 
 
-![alt text](image-2.png)
+![alt text](assets/image-2.png)
 
 In the left sidebar, open `API keys`, create a new project API key, and copy it for the environment configuration step.
 
-![alt text](image-3.png)
+![alt text](assets/image-3.png)
 
 5. **Configure your environment**
 
