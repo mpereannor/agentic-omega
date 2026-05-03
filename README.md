@@ -21,7 +21,7 @@ uv sync
 
 2. **Create and sign in to your OpenAI Platform account**
 
-Create an OpenAI Platform account and sign in at <https://platform.openai.com/login>.
+Create an OpenAI Platform account with your BCI email and sign in at <https://platform.openai.com/login>.
 ![OpenAI Platform login page](image-1.png)
 
 3. **Accept the invitation email**
