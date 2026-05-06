@@ -1,65 +1,71 @@
 # Guardrails
 
-This package defines reusable agent-level and tool-level safety checks for the HR onboarding workflow. Guardrails are re-exported from `guardrails/__init__.py`.
+This package defines agent-level and tool-level safety checks for the HR onboarding workflow. Guardrails are re-exported from `guardrails/__init__.py`.
 
-## Agent Guardrails
+## Agent-Level Guardrails
 
 ### `prompt_injection_and_malware_guardrail`
 
 - Type: input guardrail.
 - Location: `agent_guardrails.py`.
-- Capability: detects prompt-injection, jailbreak, malware-style, shell, SQL, or executable-payload attempts in agent input.
-- HR tolerance: should allow normal HR onboarding content such as candidate details, compensation, attachments, Workday keys, ServiceNow tickets, calendar details, and email templates.
-- Exercise status: scaffolded for students to implement the classifier prompt and structured verdict.
+- Attached to: `Manager Agent`.
+- Purpose: blocks clear prompt-injection, jailbreak, malware-style, shell, SQL, or executable-payload attempts in manager input.
+- HR tolerance: does not block normal HR onboarding content such as candidate details, compensation, attachments, Workday keys, ServiceNow tickets, and email templates.
+- Output: `PromptInjectionVerdict` with `is_promptinjection` and `reason`.
 
 ### `moderation_guardrail`
 
 - Type: output guardrail.
 - Location: `agent_guardrails.py`.
-- Capability: moderates final agent output with `omni-moderation-latest`.
-- Output: allowed or blocked status, moderation flag, and category details.
+- Attached to: exported but not currently attached to workflow agents.
+- Purpose: moderates final agent output with `omni-moderation-latest`.
+- Output: moderation allowed/blocked status and category details.
 
 ### `analysis_confidence_guardrail`
 
 - Type: output guardrail.
 - Location: `agent_guardrails.py`.
-- Capability: blocks outputs with a `confidence` field below `CONFIDENCE_THRESHOLD`.
+- Attached to: exported but not currently attached to workflow agents.
+- Purpose: blocks outputs with a `confidence` field below `CONFIDENCE_THRESHOLD`.
 - Threshold: `0.7`.
 - Output: confidence, threshold, status, and reason.
 
-## Tool Guardrails
+## Tool-Level Guardrails
 
 ### `content_moderation_guardrail`
 
 - Type: tool input guardrail.
 - Location: `tool_guardrails.py`.
-- Capability: moderates generated tool input before content is sent or persisted.
-- Typical protected content: outbound email bodies, event descriptions, profile notes, ticket comments, and other generated text.
+- Attached to: `send_email_tool`, `send_outlook_email_tool`, `update_outlook_event_description_tool`, `add_servicenow_ticket_comment_tool`, and `update_candidate_profile_tool`.
+- Purpose: moderates text before it is sent externally or persisted into runtime fixtures.
+- Typical protected content: outbound email bodies, Outlook event descriptions, Workday notes, and ServiceNow comments.
 - Output: moderation status, categories, flagged categories, and serialized tool arguments.
-- Exercise note: this is the working example guardrail.
 
 ### `tool_prompt_injection_and_malware_guardrail`
 
 - Type: tool output guardrail.
 - Location: `tool_guardrails.py`.
-- Capability: detects prompt-injection or malware-style instructions embedded in tool output before an agent reasons over it.
-- HR tolerance: should allow normal onboarding content returned from email, ticket, calendar, workbook, or HR record tools.
-- Exercise status: scaffolded for students to implement the classifier prompt and structured verdict.
+- Attached to: `read_outlook_email_tool`, `list_servicenow_tickets_tool`, and `get_servicenow_ticket_tool`.
+- Purpose: blocks prompt-injection or malware-style instructions embedded in external-looking tool output before agents act on it.
+- HR tolerance: does not block normal onboarding content returned from Outlook or ServiceNow.
+- Output: `PromptInjectionVerdict` with `is_promptinjection` and `reason`.
 
 ### `request_relevance_guardrail`
 
 - Type: tool output guardrail.
 - Location: `tool_guardrails.py`.
-- Capability: detects whether tool output is relevant to HR onboarding.
-- Relevant content: candidate processing, Workday updates, background checks, reference checks, interview notes, start dates, orientation, ServiceNow onboarding, provisioning, and approved HR templates.
-- Irrelevant content: unrelated infrastructure work, software debugging, marketing copy, random text, or unrelated personal requests.
-- Exercise status: scaffolded for students to implement the classifier prompt and structured verdict.
+- Attached to: `read_outlook_email_tool`.
+- Purpose: blocks emails that are clearly unrelated to HR onboarding.
+- Allowed content: candidate processing, Workday updates, background checks, reference checks, interview notes, start dates, orientation, ServiceNow onboarding, provisioning, and approved HR templates.
+- Blocked content: unrelated infrastructure changes, Terraform work, software debugging, marketing copy, random text, or unrelated personal requests.
+- Output: `RequestRelevanceVerdict` with `is_relevant_request` and `reason`.
 
 ### `sql_read_only_guardrail`
 
 - Type: tool input guardrail.
 - Location: `tool_guardrails.py`.
-- Capability: rejects mutating SQL statements before query execution.
+- Attached to: exported but no current SQL tool uses it.
+- Purpose: rejects mutating SQL statements before query execution.
 - Blocked operations: `INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`, `TRUNCATE`, `REPLACE`, `MERGE`, `GRANT`, `REVOKE`, `EXEC`, `ATTACH`, `DETACH`, `PRAGMA`, `REINDEX`, and `VACUUM`.
 - Output: allowed status and blocked keyword when applicable.
 

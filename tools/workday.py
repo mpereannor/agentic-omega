@@ -6,6 +6,8 @@ from typing import Annotated, Any, Literal
 from agents import function_tool
 from pydantic import BaseModel, Field
 
+from guardrails import content_moderation_guardrail
+
 ROOT_DIR = Path(__file__).resolve().parents[1]
 WORKDAY_CANDIDATE_DATA_PATH = (
     ROOT_DIR / "data" / "runtime" / "workday_candidate_info.json"
@@ -466,7 +468,7 @@ async def move_to_hire_workday_tool(
     return WorkdayMoveToHireResult(status="moved_to_hire", candidate=updated_candidate)
 
 
-@function_tool
+@function_tool(tool_input_guardrails=[content_moderation_guardrail])
 async def update_candidate_profile_tool(
     candidate_number: Annotated[
         str,

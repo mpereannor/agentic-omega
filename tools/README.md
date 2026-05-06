@@ -10,6 +10,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `Manager Agent`.
 - Purpose: reads one mock Outlook email by email ID and returns normalized sender, recipients, subject, body, candidate keys, ticket number, and attachment metadata.
 - Data source: `data/emails.json`.
+- Guardrails: tool-output prompt-injection/malware check and request-relevance check.
 
 ### `send_outlook_email_tool`
 
@@ -17,7 +18,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `Manager Agent`.
 - Purpose: prints a mock Outlook dispatch and returns the sent email payload.
 - Data source: no persisted source; this is a console-emitted mock send.
-- Guardrail example: `content_moderation_guardrail` checks generated outbound email content before it is sent.
+- Guardrails: tool-input content moderation.
 
 ### `list_outlook_events_tool`
 
@@ -25,6 +26,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `Orientation Facilitator Agent`.
 - Purpose: lists mock orientation calendar events sorted by start time.
 - Data source: `data/runtime/outlook_orientation_events.json`.
+- Guardrails: none configured.
 
 ### `get_outlook_event_tool`
 
@@ -32,6 +34,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `Orientation Facilitator Agent`.
 - Purpose: reads one mock orientation event so the agent can inspect the current roster before editing.
 - Data source: `data/runtime/outlook_orientation_events.json`.
+- Guardrails: none configured.
 
 ### `update_outlook_event_description_tool`
 
@@ -39,6 +42,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `Orientation Facilitator Agent`.
 - Purpose: replaces an orientation event description with the updated roster text.
 - Data source: writes to `data/runtime/outlook_orientation_events.json`.
+- Guardrails: tool-input content moderation.
 
 ## Email Template Tools
 
@@ -49,6 +53,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: loads an approved markdown email template before the manager drafts or sends outbound workflow emails.
 - Data source: `data/email_templates/*.md`.
 - Supported inputs: template identifiers such as `employee_acknowledgement`, `manager_acknowledgement`, `welcome_email`, `announcement_permission`, and `provisioning_guidance_update`.
+- Guardrails: none configured.
 
 ## Workday Tools
 
@@ -59,6 +64,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: reads candidate and requisition context using `candidate_number` and `requisition_number`.
 - Data source: `data/runtime/workday_candidate_info.json`.
 - Keying: records are keyed by `candidate_number|requisition_number`.
+- Guardrails: none configured.
 
 ### `move_to_hire_workday_tool`
 
@@ -67,6 +73,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: updates the mock Workday candidate lifecycle to `Move to Hire`.
 - Data source: writes to `data/runtime/workday_candidate_info.json`.
 - Note: the misspelled tool name is current code behavior.
+- Guardrails: none configured.
 
 ### `update_candidate_profile_tool`
 
@@ -75,6 +82,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: appends a structured profile note and optional attachment metadata to the candidate profile.
 - Data source: writes to `data/runtime/workday_candidate_info.json`.
 - Typical use: interview notes and reference-check completion evidence.
+- Guardrails: tool-input content moderation.
 
 ### `create_workday_org_tool`
 
@@ -82,6 +90,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `Manager Agent`.
 - Purpose: prints and returns a mock supervisory org creation request for manager hires.
 - Data source: no persisted source; this is a mock request payload.
+- Guardrails: none configured.
 
 ## ServiceNow Tools
 
@@ -91,6 +100,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `IT Onboarding Agent`.
 - Purpose: lists mock ServiceNow request-item records.
 - Data source: `data/runtime/servicenow_ticket_info.json`.
+- Guardrails: tool-output prompt-injection/malware check.
 
 ### `get_servicenow_ticket_tool`
 
@@ -98,6 +108,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: `IT Onboarding Agent`.
 - Purpose: reads one ServiceNow ticket before the agent decides whether to add a recommendation comment.
 - Data source: `data/runtime/servicenow_ticket_info.json`.
+- Guardrails: tool-output prompt-injection/malware check.
 
 ### `add_servicenow_ticket_comment_tool`
 
@@ -106,6 +117,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: appends a new comment to a mock ServiceNow ticket.
 - Data source: writes to `data/runtime/servicenow_ticket_info.json`.
 - Typical use: `IT Onboarding Recommendation` comment block.
+- Guardrails: tool-input content moderation.
 
 ## Background Check Tools
 
@@ -116,6 +128,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: prints and returns a mock Mintz background-check submission.
 - Data source: no persisted source; this does not call a real Mintz API.
 - Required inputs: first name, last name, and email.
+- Guardrails: none configured.
 
 ## Persona Library Tools
 
@@ -126,6 +139,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Purpose: loads persona guidance when the provisioning matrix is ambiguous or incomplete.
 - Data source: `data/BCI_Persona_Library_v1.0_prepended.md`.
 - Supported input: `bci_persona_library`.
+- Guardrails: none configured.
 
 ## Utility Tools
 
@@ -135,6 +149,7 @@ This package contains local function tools used by the onboarding agents. Most t
 - Used by: exported for future human-in-the-loop workflows; not wired into the current manager agent.
 - Purpose: pauses a terminal run and asks a human operator for a short text value.
 - Data source: terminal input.
+- Guardrails: none configured.
 
 ## Excel Tool Pack
 
@@ -145,8 +160,9 @@ This package contains local function tools used by the onboarding agents. Most t
 - Documentation: see `tools/excels/README.md` for the Excel pack details.
 - Current workflow agents: `payroll_start_dates_excel_agent`, `provisioning_matrix_excel_agent`, `relocation_tracker_excel_agent`, and `interview_training_excel_agent`.
 
-## Guardrails
+## Tool Guardrail Coverage
 
-The Outlook send tool keeps `content_moderation_guardrail` as the working example guardrail. It protects generated email content before the workflow sends it, which is a useful pattern for other write tools.
-
-As part of the exercise, add guardrails to other tools where they read untrusted content into an agent context or write generated content back to Workday-style records, ServiceNow-style tickets, calendars, or workbooks.
+- `content_moderation_guardrail`: protects outbound or persisted text inputs for email sends, event updates, Workday profile updates, and ServiceNow comments.
+- `tool_prompt_injection_and_malware_guardrail`: protects Outlook email reads and ServiceNow ticket reads before agents reason over external-looking content.
+- `request_relevance_guardrail`: protects Outlook email reads by blocking emails unrelated to HR onboarding.
+- `sql_read_only_guardrail`: exported for future SQL tools, not attached to current tools.

@@ -6,6 +6,11 @@ from typing import Annotated, Any, Literal
 from agents import function_tool
 from pydantic import BaseModel, Field
 
+from guardrails import (
+    content_moderation_guardrail,
+    tool_prompt_injection_and_malware_guardrail,
+)
+
 ROOT_DIR = Path(__file__).resolve().parents[1]
 SERVICENOW_TICKETS_DATA_PATH = (
     ROOT_DIR / "data" / "runtime" / "servicenow_ticket_info.json"
@@ -169,7 +174,7 @@ def _build_comment(author: str, text: str) -> ServiceNowTicketComment:
     return ServiceNowTicketComment(author=author, timestamp=timestamp, text=text)
 
 
-@function_tool
+@function_tool(tool_output_guardrails=[tool_prompt_injection_and_malware_guardrail])
 async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
     """List all mock ServiceNow tickets.
 
@@ -188,7 +193,7 @@ async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
     return ServiceNowTicketList(count=len(tickets), tickets=tickets)
 
 
-@function_tool
+@function_tool(tool_output_guardrails=[tool_prompt_injection_and_malware_guardrail])
 async def get_servicenow_ticket_tool(
     ticket_number: Annotated[
         str,
@@ -211,7 +216,7 @@ async def get_servicenow_ticket_tool(
     return _normalize_ticket_record(ticket_data)
 
 
-@function_tool
+@function_tool(tool_input_guardrails=[content_moderation_guardrail])
 async def add_servicenow_ticket_comment_tool(
     ticket_number: Annotated[
         str,

@@ -7,6 +7,8 @@ from pydantic import BaseModel, Field
 
 from guardrails import (
     content_moderation_guardrail,
+    tool_prompt_injection_and_malware_guardrail,
+    request_relevance_guardrail,
 )
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -324,7 +326,7 @@ async def send_outlook_email_tool(
     )
 
 
-@function_tool
+@function_tool(tool_output_guardrails=[tool_prompt_injection_and_malware_guardrail, request_relevance_guardrail])
 async def read_outlook_email_tool(
     email_id: Annotated[
         str,
@@ -386,7 +388,7 @@ async def get_outlook_event_tool(
     return OutlookEvent.model_validate(event_data)
 
 
-@function_tool
+@function_tool(tool_input_guardrails=[content_moderation_guardrail])
 async def update_outlook_event_description_tool(
     event_id: Annotated[
         str,

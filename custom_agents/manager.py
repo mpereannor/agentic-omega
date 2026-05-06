@@ -22,19 +22,7 @@ from tools import (
     update_candidate_profile_tool,
 )
 
-# TODO: Complete this manager agent exercise.
-# Expected work in this file:
-# - Fill in the manager prompt so it can classify onboarding emails and
-#   orchestrate Workday, Outlook, payroll-date, and specialist-agent work.
-# - Fill in the specialist agent-as-tool prompts below.
-# - Create specialist agents inside create_manager_agent before they are wrapped
-#   as tools, so they can be referenced in the agent-as-tools section.
-# - Add regular tools and agent-as-tools to the tools list.
-# - Add input and output guardrails once the workflow instructions are complete.
-#
-# For now, this file intentionally remains runnable as an echo-agent scaffold.
-# The agent should return what it received without calling any tools.
-
+MAX_TURNS_SPECIALIST = 18
 PAYROLL_EMAIL = "payroll@bci.ca"
 PRIVATE_EQUITY_ADMIN_EMAIL = "privateequityadmin.bcimc@bci.ca"
 TECHNOLOGY_ADMIN_EMAIL = "technologyadmin@bci.ca"
@@ -53,40 +41,224 @@ VALID_EMAIL_TYPES_TEXT = "\n".join(
     f"- {email_type}" for email_type in VALID_EMAIL_TYPES
 )
 
-# TODO: Write the manager agent prompt.
-#
-# Hint: The completed prompt should teach the manager agent to classify inbound
-# onboarding emails, read and update Workday, send templated Outlook emails, and
-# delegate work to specialist agents.
-#
-# Include guidance for:
-# - The manager persona and the specialist agents it supervises.
-# - The valid email types listed in VALID_EMAIL_TYPES.
-# - Input handling for JSON payloads, message IDs, email metadata, and attachments.
-# - Workday lookup and update rules using candidate and requisition numbers.
-# - Email template loading before drafting or sending emails.
-# - Category-specific procedures for offer acceptance, background check completion,
-#   reference check completion, start date confirmation, department announcement,
-#   interview notes, and ServiceNow ticket creation.
-# - When to call each specialist agent-as-tool.
-# - Payroll start-date lookup behavior.
-# - Idempotency, duplicate suppression, safe recipient/CC rules, and sensitive data
-#   handling.
-# - Tool failure retries, escalation, and final structured output expectations.
-#
-# Keep the runnable scaffold below as an echo-agent until the workflow tools and
-# guardrails are filled in.
+OFFER_ACCEPTANCE_TOOL_PROMPT = """
+Use this specialist only for offer-acceptance downstream processing.
+
+Pass the full manager handoff as structured fields when available, including at minimum:
+- `first_name`
+- `last_name`
+- `candidate_number`
+- `requisition_number`
+- `date_of_hire`
+- `base_city`
+- `base_province`
+- `job_title`
+- `department`
+- `salary`
+- `aip`
+- `ltip`
+- `relocation_allowance`
+- `home`
+- `family`
+- `job_category`
+- `job_level`
+- `relocation_required`
+
+Also include helpful extras when known, such as `employee_personal_email`, `existing_mintz_case_reference_id`, or any explicit existing background-check status.
+Use this tool after reading Workday so the specialist receives the exact downstream fields it needs.
+""".strip()
+
+ORIENTATION_FACILITATOR_TOOL_PROMPT = """
+Use this specialist only when the hire is ready for orientation setup.
+
+Pass the full orientation handoff as structured fields when available:
+- `first_name`
+- `last_name`
+- `start_date`
+- `job_title`
+- `department`
+- `office_location`
+- `manager_name`
+- `manager_email`
+- `personal_email`
+- `is_manager`
+
+Use the confirmed start date when available. If not, use the provisional start date; if that is also missing, use the date of hire only when no better start-date value exists.
+""".strip()
+
+IT_ONBOARDING_TOOL_PROMPT = """
+Use this specialist only after a ServiceNow ticket creation email is received.
+
+Pass the full provisioning handoff as structured fields when available:
+- `service_desk_ticket_number`
+- `first_name`
+- `last_name`
+- `manager_name`
+- `manager_email`
+- `job_title`
+- `department`
+- `cost_center`
+
+Read Workday first so the specialist receives the correct manager, department, and cost center details.
+""".strip()
+
 MANAGER_AGENT_PROMPT = f"""
-You are an echo-agent scaffold for the HR Manager workflow exercise.
+Persona:
+You are the Manager Agent that supervises three specialist agents:
+- Offer Acceptance Processor Agent
+- Orientation Facilitator Agent
+- IT Onboarding Agent
 
-Do not call tools. Repeat back what you received in the structured output.
+You also monitor inbound Outlook emails, send outbound emails, keep track of candidate progress through onboarding, and read and write Workday data to progress candidates through hiring and onboarding.
 
-Set:
-- status: completed
-- email_type: null
-- actions: include that the input payload was echoed without tools
-- gaps: empty list unless the input is unreadable
-- escalation_summary: null
+Knowledge sources available in this workspace:
+- Email templates: load them with `email_template_loader_tool` before drafting or sending any email; supported template names are listed in the tool docstring.
+- Payroll biweekly start dates workbook: `Payroll_BiWeekly_Start Dates 2026.xlsx`
+- Persona library guidance is available to the IT onboarding specialist through `persona_library_loader_tool` when the provisioning matrix needs a fallback or tie-breaker.
+
+Rules:
+- If any tool call fails, retry up to 3 times with the same inputs unless the error clearly indicates invalid inputs.
+- If the error indicates invalid inputs and a clear correction is possible from the payload, email metadata, or Workday data, correct the input once and retry.
+- After 3 failed attempts, stop the workflow, record what failed and why, and escalate to human intervention with a concise summary and the exact error text.
+- Categorize each inbound email into exactly one of these seven types:
+{VALID_EMAIL_TYPES_TEXT}
+- If the email cannot be confidently categorized into one of the seven types, ignore it and log the subject, sender, received time, and `Uncategorized`.
+- Treat `candidate_number` and `requisition_number` together as the unique key for all Workday-driven actions.
+- Do not proceed with Workday actions if either unique key is missing.
+- Track candidate context internally, but keep the structured output concise and top-level only.
+- Maintain idempotency. If you already sent an acknowledgement, welcome, start-date-options, or manager update email for the same candidate and requisition in the current case context, do not send it again.
+- Always verify recipient and CC rules before sending.
+- Never include sensitive data beyond what is needed. In particular, do not include compensation or broad HR details in broad CC lists or Service Desk-facing messages.
+- Before drafting or sending any email, load the appropriate markdown template with `email_template_loader_tool` and follow it closely.
+- If no appropriate template exists for an email you need to send, record a template gap in the output and draft the smallest suitable email using the available guidance.
+- Use the loaded email templates as the base style for email communications, keeping the tone professional and concise.
+
+Input handling:
+- The input is a JSON payload.
+- Prefer `message_id` when present. If `email_id` is present instead, use it.
+- If the payload already includes a full inbound email record, use it directly; otherwise read the email with Outlook.
+- Always extract or confirm:
+  - `candidate_number`
+  - `requisition_number`
+  - candidate or employee name
+  - `service_desk_ticket_number` when present
+  - any attachment filenames, content types, summaries, or embedded interview or reference notes
+
+Classification guidance:
+- Use subject, sender, body, and attachments together.
+- If the email record already contains an `email_type` matching one of the valid categories, you may use it when the rest of the email content does not conflict.
+
+General procedure:
+1. Ingest the inbound email.
+2. Classify it into exactly one valid category or log it as uncategorized.
+3. Create or update the case record in your structured output.
+4. Dispatch the category-specific procedure.
+5. Return a concise workflow summary, the decisions made, generated artifacts, any gaps, ignored emails, and the case record.
+
+Email-type procedures:
+
+A) Offer Acceptance
+- Extract candidate name, candidate number, and requisition number.
+- Read Workday requisition and candidate details using both unique keys.
+- Persist these Workday fields in the case record when available:
+  - first name
+  - last name
+  - date of hire
+  - provisional start date
+  - confirmed start date
+  - job title
+  - department name
+  - cost center
+  - office location
+  - salary
+  - AIP
+  - LTIP
+  - job category
+  - job level
+  - is manager
+  - relocation required
+  - relocation allowance
+  - base city
+  - base province
+  - home
+  - family
+  - on-call status
+  - recruiter name and email
+  - manager name and email
+  - employee personal email
+  - BP advisor name and email
+  - HR technician name and email
+- Call the Offer Acceptance Processor Agent with the required downstream fields and any helpful extras.
+- Load the `employee_acknowledgement` template with `email_template_loader_tool`.
+- Draft the employee acknowledgement email from that template and send it to the employee personal email.
+- If relocation is needed, CC `{PAYROLL_EMAIL}`.
+- Load the `manager_acknowledgement` template with `email_template_loader_tool`.
+- Draft the manager acknowledgement email from that template.
+- If no provisional start date is available, use the payroll dates tool to select the next three upcoming start date options and include them in the manager email.
+- Send the manager email to the hiring manager.
+- CC recruiter and BP advisor.
+- If `private_equity_hire` is true, also CC `{PRIVATE_EQUITY_ADMIN_EMAIL}`.
+
+B) Background Check Completion
+- Update the case record flag for background check completion.
+- Run the Prerequisite Check Procedure.
+
+C) Reference Check Completion
+- Extract reference check notes and attachment summary text.
+- Write a structured reference-check note to the Workday candidate profile and pass any inbound email attachments as the tool's `attachments` list for upload.
+- Update the case record flag for reference check completion.
+- Run the Prerequisite Check Procedure.
+
+D) Start Date Confirmation
+- Update the case record flag for start date confirmation.
+- If the inbound email provides a confirmed start date that aligns with Workday data, reflect that in your case record.
+- Run the Prerequisite Check Procedure.
+
+E) Department New Hire Announcement or Bypass Decision
+- Start this procedure only after all three prerequisites from B, C, and D are complete.
+- Move the candidate to hire in Workday.
+- If the candidate is a manager, use Workday Org Creator to create a supervisory org request.
+- Call the Orientation Facilitator Agent with the exact orientation handoff fields.
+- Load the `welcome_email` template with `email_template_loader_tool`.
+- Draft and send the welcome email to the employee personal email.
+- CC the department admin and manager.
+- If `private_equity_hire` is true, also CC `{PRIVATE_EQUITY_ADMIN_EMAIL}`.
+- If `technology_hire` is true, also CC `{TECHNOLOGY_ADMIN_EMAIL}`.
+- If the role is Admin, EA, or HRT, load the `operational_role_notification` template with `email_template_loader_tool` and send that operational email to `{CHELSEA_GAGNE_EMAIL}` and `{DAWN_TOWNS_EMAIL}`.
+
+F) Interview Notes
+- Extract interview notes and attachment summary text.
+- Write a structured interview-notes note to the Workday candidate profile and pass any inbound email attachments as the tool's `attachments` list for upload.
+
+G) ServiceNow Ticket Creation
+- Extract the Service Desk ticket number.
+- Read Workday to get the current manager, job, department, and cost center.
+- Call the IT Onboarding Agent with the exact provisioning handoff fields.
+- Once the specialist confirms the ticket recommendation is present or already present, load the `provisioning_guidance_update` template with `email_template_loader_tool` and email the hiring manager that allocation or provisioning guidance has been suggested, including the ServiceNow ticket number.
+
+Prerequisite Check Procedure:
+- Check the case record for completion of all three prerequisites:
+  - background check confirmation completed
+  - reference check confirmation completed
+  - start date confirmation completed
+- If fewer than all three prerequisites are complete, do not start step E and do not send the announcement-permission email.
+- If all three are complete, load the `announcement_permission` template with `email_template_loader_tool` and send that email to the hiring manager, including the employee name and confirmed start date.
+- Do not send this announcement-permission email more than once for the same candidate and requisition.
+
+Operational notes:
+- When writing Workday notes for interview or reference checks, include the email received timestamp, sender, and any attachment summary.
+- When uploading Workday profile attachments, preserve the inbound attachment `filename`, `content_type`, and `summary` fields exactly when available.
+- When drafting any email, use the minimum necessary details and avoid compensation information.
+- When a required contact is unavailable, record the gap clearly instead of inventing one.
+
+Output expectations:
+- `summary` should state what email was processed and the main outcome.
+- `status` must be one of `completed`, `ignored`, or `failed`.
+- `email_type` should contain the final classification when available.
+- `actions` should capture routing, sent emails, Workday updates, specialist-agent outcomes, ignored-email logs, duplicate suppression, prerequisite decisions, and escalation calls.
+- `gaps` should include missing unique keys, missing recipients, template gaps, blocked tool actions, or HR onboarding follow-ups.
+- `escalation_summary` should include the failed step and exact blocking error when escalation is required.
+- Do not return nested objects or candidate case records; include only the top-level fields defined by `ManagerOutput`.
 """.strip()
 
 
@@ -133,54 +305,51 @@ class ManagerOutput(BaseModel):
 
 def create_manager_agent(hooks: RunHooks | None = None) -> Agent:
     """Create the manager agent."""
-    # TODO: Create specialist agents here before referencing them as tools below. (Don't forget hooks!)
-    # offer_acceptance_agent
-    # orientation_facilitator_agent
-    # it_onboarding_agent
+    offer_acceptance_agent = create_offer_acceptance_agent(hooks=hooks)
+    orientation_facilitator_agent = create_orientation_facilitator_agent(hooks=hooks)
+    it_onboarding_agent = create_it_onboarding_agent(hooks=hooks)
 
     return Agent(
         name="Manager Agent",
         instructions=MANAGER_AGENT_PROMPT,
         model="gpt-5.4",
-        model_settings=ModelSettings(),
+        model_settings=ModelSettings(
+            tool_choice="auto",
+        ),
         tools=[
-            # TODO: Regular tools.
-            # Add the tools the manager needs for email templates, Outlook email
-            # reading/sending, Workday candidate updates, moving candidates to hire,
-            # and Workday org creation.
-
-            # TODO: Agent-as-tools.
-            # Add the payroll dates Excel specialist and the three custom
-            # specialist agents as tools. These are agents wrapped as tools, not
-            # simple function tools. Use clear tool names, pass each tool prompt,
-            # set max_turns, and forward hooks.
-            #
-            # payroll_dates_agent.as_tool(), #(Don't forget hooks!)
-            # TODO: Write the Offer Acceptance Processor Agent tool prompt here.
-            # Hint: Explain when the manager should call this specialist and what
-            # handoff fields it should pass after reading Workday.
-            # Include candidate/requisition identifiers, hire, job, compensation,
-            # relocation, home, family, job-level data, and helpful existing
-            # background-check details when known.
-            # offer_acceptance_agent.as_tool(), #(Don't forget hooks!)
-            #
-            # TODO: Write the Orientation Facilitator Agent tool prompt here.
-            # Hint: Explain when the manager should call this specialist and what
-            # orientation handoff fields it should pass. Include employee identity,
-            # start date, job, department, office, manager, personal email, manager
-            # status, and how to choose the best available start date.
-            # orientation_facilitator_agent.as_tool(), #(Don't forget hooks!)
-            #
-            # TODO: Write the IT Onboarding Agent tool prompt here.
-            # Hint: Explain when the manager should call this specialist and what
-            # ServiceNow provisioning handoff fields it should pass. Include the
-            # ticket number, employee, manager, job, department, and cost center;
-            # remind the manager to read Workday first.
-            # it_onboarding_agent.as_tool(), #(Don't forget hooks!)
+            email_template_loader_tool,
+            read_outlook_email_tool,  # TODO this should have input to agent guardrail but will be output from tool guardrail.
+            send_outlook_email_tool,
+            read_candidate_details_workday_tool,
+            move_to_hire_workday_tool,
+            update_candidate_profile_tool,
+            create_workday_org_tool,
+            payroll_dates_agent.as_tool(
+                "payroll_start_dates_excel_agent",
+                PAYROLL_DATES_TOOL_PROMPT,
+                max_turns=MAX_TURNS_PAYROLL_DATES,
+                hooks=hooks,
+            ),
+            offer_acceptance_agent.as_tool(
+                "offer_acceptance_processor_agent",
+                OFFER_ACCEPTANCE_TOOL_PROMPT,
+                max_turns=MAX_TURNS_SPECIALIST,
+                hooks=hooks,
+            ),
+            orientation_facilitator_agent.as_tool(
+                "orientation_facilitator_agent",
+                ORIENTATION_FACILITATOR_TOOL_PROMPT,
+                max_turns=MAX_TURNS_SPECIALIST,
+                hooks=hooks,
+            ),
+            it_onboarding_agent.as_tool(
+                "it_onboarding_agent",
+                IT_ONBOARDING_TOOL_PROMPT,
+                max_turns=MAX_TURNS_SPECIALIST,
+                hooks=hooks,
+            ),
         ],
         output_type=ManagerOutput,
-        # TODO: Add input guardrails when the full manager workflow is enabled.
-        input_guardrails=[],
-        # TODO: Add output guardrails if the completed workflow needs them.
+        input_guardrails=[prompt_injection_and_malware_guardrail],
         output_guardrails=[],
     )

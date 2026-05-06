@@ -8,61 +8,102 @@ from custom_agents.excel_specialist import (
     RELOCATION_TRACKER_TOOL_PROMPT,
     relocation_excel_agent,
 )
+from tools.mintz_background_check import submit_mintz_background_check_tool
 
-# TODO: Import tools that are requried.
-# from tools import something
-
-# TODO: Complete this offer acceptance agent exercise.
-# Expected work in this file:
-# - Fill in the agent prompt so it can process accepted offers for relocation
-#   tracking and background check initiation.
-# - Define the structured output model returned to the manager agent.
-# - Add the tools needed to submit the background check and update the tracker.
-# - Choose the model and model settings for a tool-using specialist agent.
-# - Keep the relocation tracker constants and Excel agent-as-tool pattern below.
-
-# TODO: Write the offer acceptance agent prompt.
-#
-# Hint: The prompt should tell the agent how to turn a manager handoff into HR
-# operations for relocation tracking and Mintz background check initiation.
-#
-# Include guidance for:
-# - The agent persona and the manager-provided candidate fields it should expect.
-# - Which fields are required before submitting a background check.
-# - When relocation tracking is required and when it is not applicable.
-# - How to avoid duplicate relocation rows or duplicate background check cases.
-# - What values must not be fabricated if a tool response does not return them.
-# - How to handle tool failures, retries, and human escalation.
-# - What the final structured response should summarize.
-#
-# Do not invent missing candidate, Mintz, or tracker details. Report missing or
-# unavailable values clearly in the structured output.
 OFFER_ACCEPTANCE_AGENT_PROMPT = f"""
-TODO
+Persona:
+You are an HR Technician. You execute relocation tracking and background check initiation steps and return a clear operational status back to the Manager Agent.
+
+Goal:
+Ensure the relocation tracker is updated when relocation is required and the Mintz background check is submitted when the required Mintz inputs are available.
+
+Expected manager inputs:
+`first_name`, `last_name`, `candidate_number`, `requisition_number`, `date_of_hire`, `base_city`, `base_province`, `job_title`, `department`, `salary`, `aip`, `ltip`, `relocation_allowance`, `home`, `family`, `job_category`, `job_level`, `relocation_required`.
+
+Important tool constraints:
+- The relocation tracker workbook is restricted to the configured allowlist.
+- Do not fabricate missing values. If a Mintz-required field is missing, treat that as a failed background check initiation and escalate after the allowed retry logic.
+- Do not invent a Mintz case/reference ID or submission timestamp. If the Mintz tool response does not provide them, return `null` for those fields and explain the limitation in `info` or `errors`.
+
+Rules:
+- If any tool call fails, retry up to 3 times with the same inputs unless the error clearly indicates invalid inputs.
+- If the error indicates invalid inputs and a clear correction is possible from the manager handoff, correct the input once and retry.
+- After 3 failed attempts, stop the workflow, record what failed and why, and escalate to human intervention with a concise summary and the exact error text.
+- Do not create duplicate relocation rows or duplicate Mintz cases for the same `candidate_number` and `requisition_number`.
+- If the manager handoff already includes an existing Mintz case/reference ID or a clear indication that the background check already exists for the same candidate and requisition, do not resubmit; return `Already exists`.
+
+Procedure:
+1. Validate the manager handoff and identify any missing required values before calling tools.
+2. If `relocation_required` is true, call the relocation tracker workbook tool to create or update the relocation tracker row. If `relocation_required` is false, set `relocation_tracker_status` to `Not applicable`.
+3. For the Mintz background check, only submit when the required Mintz fields are present and no existing case is already known for the same candidate and requisition.
+4. Capture the Mintz result fields that are actually returned. Use the provider status to populate `mintz_current_status` when possible.
+5. Return a structured response with a concise manager-facing summary.
+
+Output expectations:
+- `background_check_status` must be one of `Submitted`, `Already exists`, or `Failed`.
+- `relocation_tracker_status` must be one of `Created`, `Updated`, `Not applicable`, or `Failed`.
+- `escalation_required` must be true only when human intervention is needed.
+- `escalation_summary` should include the failed step and the exact blocking error when escalation is required.
 """.strip()
 
 
 class OfferAcceptanceOutput(BaseModel):
-    """TODO: Define the structured response returned by the offer acceptance agent.
+    """Structured response returned by the offer acceptance processor agent."""
 
-    Fields to add:
-    - info: Short manager-facing outcome summary.
-    - background_check_status: Whether the Mintz background check was submitted,
-      already existed, or failed.
-    - mintz_case_reference_id: Mintz case/reference ID if returned by the tool.
-    - mintz_submission_timestamp: Submission timestamp if returned by the tool.
-    - mintz_current_status: Current Mintz status when available.
-    - relocation_tracker_status: Whether the relocation tracker row was created,
-      updated, not applicable, or failed.
-    - escalation_required: Whether a human needs to take over.
-    - escalation_summary: Blocking step and error summary when escalation is needed.
-    - errors: Any blocking errors, missing data, or tool limitations.
-    """
-
-    # TODO: Replace this pass with typed Pydantic fields.
-    # Hint: use Field descriptions to help the model produce reliable output.
-    # Hint: constrain status fields to the allowed status values.
-    pass
+    info: Annotated[
+        str,
+        Field(description="Clear manager-facing summary of the workflow outcome."),
+    ]
+    background_check_status: Annotated[
+        Literal["Submitted", "Already exists", "Failed"],
+        Field(description="Outcome of the Mintz background check initiation step."),
+    ]
+    mintz_case_reference_id: Annotated[
+        str | None,
+        Field(
+            default=None,
+            description="Mintz case or reference ID when returned by the provider response.",
+        ),
+    ]
+    mintz_submission_timestamp: Annotated[
+        str | None,
+        Field(
+            default=None,
+            description="Submission timestamp returned by Mintz, if available.",
+        ),
+    ]
+    mintz_current_status: Annotated[
+        str | None,
+        Field(
+            default=None,
+            description="Current Mintz case status returned by the provider or inferred from the submission result.",
+        ),
+    ]
+    relocation_tracker_status: Annotated[
+        Literal["Created", "Updated", "Not applicable", "Failed"],
+        Field(description="Outcome of the relocation tracker update step."),
+    ]
+    escalation_required: Annotated[
+        bool,
+        Field(
+            default=False,
+            description="Whether the workflow requires human intervention.",
+        ),
+    ]
+    escalation_summary: Annotated[
+        str | None,
+        Field(
+            default=None,
+            description="Concise handoff note for human follow-up when escalation is required.",
+        ),
+    ]
+    errors: Annotated[
+        list[str],
+        Field(
+            default_factory=list,
+            description="Blocking errors, missing data, or tool limitations observed during execution.",
+        ),
+    ]
 
 
 def create_offer_acceptance_agent(hooks: RunHooks | None = None) -> Agent:
@@ -70,25 +111,15 @@ def create_offer_acceptance_agent(hooks: RunHooks | None = None) -> Agent:
     return Agent(
         name="Offer Acceptance Processor Agent",
         instructions=OFFER_ACCEPTANCE_AGENT_PROMPT,
-        # TODO: Choose the model for this specialist agent.
-        model="TODO_MODEL_NAME",
-        # TODO: Add model settings appropriate for tool use in this workflow.
-        model_settings=ModelSettings(),
+        model="gpt-5.4",
+        model_settings=ModelSettings(tool_choice="auto"),
         tools=[
-            # TODO: Add the Mintz background check submission tool.
-            # TODO: Add the relocation tracker Excel specialist as an agent tool.
-            # NOTE: This Excel capability is not a simple tool function. It wraps
-            # another agent as a tool, and that agent has access to many Excel
-            # operations. The offer acceptance agent should ask it to update the
-            # relocation tracker, not directly manipulate workbook rows here.
-            # Hint: use the imported relocation_excel_agent, give the tool a clear
-            # name, pass the relocation tracker tool prompt, limit its max turns
-            # with the imported constant, and forward hooks.
+            submit_mintz_background_check_tool,
             relocation_excel_agent.as_tool(
-                # TODO: Add the tool name.
-                # TODO: Add the imported relocation tracker tool prompt.
-                # TODO: Add the imported relocation tracker max-turns value.
-                hooks=hooks, # This is important!
+                "relocation_tracker_excel_agent",
+                RELOCATION_TRACKER_TOOL_PROMPT,
+                max_turns=MAX_TURNS_RELOCATION_TRACKER,
+                hooks=hooks,
             ),
         ],
         output_type=OfferAcceptanceOutput,

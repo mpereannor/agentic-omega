@@ -1,22 +1,19 @@
 # Custom Agents
 
-This package defines the BCI HR onboarding agent graph used in the hackathon exercise. The goal is to complete a manager agent and several specialist agents so they can coordinate HR onboarding work across email, Workday-like records, ServiceNow-like tickets, calendar events, background checks, and Excel workbooks.
-
-The important design pattern is that some capabilities are regular tools, while some capabilities are full agents exposed as tools with `agent.as_tool(...)`. Excel is the main example: the business agents do not directly manipulate workbook rows. They ask an Excel specialist agent to inspect or update the appropriate workbook.
+This package defines the BCI HR onboarding agent graph. `Manager Agent` is the orchestrator. Domain specialists and workbook specialists are exposed through `agent.as_tool(...)` so the manager can call them like tools while telemetry still records each agent separately.
 
 ## Agent Diagram
 
 ```mermaid
-%%{init: {"themeCSS": ".nodeLabel { text-align: left; }"}}%%
 flowchart TD
     Manager["Manager Agent"]
     Offer["Offer Acceptance Processor Agent"]
     Orientation["Orientation Facilitator Agent"]
     IT["IT Onboarding Agent"]
-    PayrollExcel["Payroll Excel specialist"]
-    RelocationExcel["Relocation Excel specialist"]
-    InterviewExcel["Interview Training Excel specialist"]
-    ProvisioningExcel["Provisioning Matrix Excel specialist"]
+    PayrollExcel["Excel specialist agent"]
+    RelocationExcel["Excel specialist agent"]
+    InterviewExcel["Excel specialist agent"]
+    ProvisioningExcel["Excel specialist agent"]
 
     Manager --> PayrollExcel
     Manager --> Offer
@@ -27,116 +24,139 @@ flowchart TD
     IT --> ProvisioningExcel
 ```
 
-## Exercise Goal
-
-Students should fill in each agent file by completing:
-
-- Agent instructions or prompts.
-- Structured output models.
-- Model and model settings.
-- Regular tools used directly by the agent.
-- Agent-as-tools used for delegation.
-- Guardrails where they protect the workflow.
-
-The manager scaffold is intentionally runnable as an echo-agent before the exercise is completed. This keeps `main.py` usable while students progressively fill in prompts, tools, specialist delegation, and guardrails.
-
 ## Manager Agent
 
 Defined in `manager.py`.
 
-Role:
+Purpose:
 
-- Receives or reads inbound HR onboarding emails.
-- Classifies each email into a supported onboarding category.
-- Uses Workday-style candidate data to build the case context.
-- Sends templated Outlook-style messages when the workflow requires communication.
-- Delegates specialized downstream work to offer acceptance, orientation, IT onboarding, and payroll-date specialists.
-- Returns a concise top-level summary of what happened, what was skipped, and what still needs human attention.
+- Reads or consumes inbound Outlook email payloads.
+- Classifies emails into one supported HR onboarding type.
+- Coordinates Workday, Outlook, email templates, payroll dates, offer acceptance, orientation, and IT onboarding.
+- Returns `ManagerOutput` with `summary`, `status`, `email_type`, `actions`, `gaps`, and `escalation_summary`.
 
-Tools:
+Supported email types:
 
-- Email/template tools for reading inbound messages and sending approved outbound communications.
-- Workday-style tools for reading candidate details, updating profiles, moving candidates to hire, and creating org requests.
-- Payroll Excel specialist as an agent-as-tool for start-date options.
-- Domain specialist agents as tools for offer acceptance, orientation setup, and IT onboarding.
+- `Offer Acceptance`
+- `Background Check Completion`
+- `Reference Check Completion`
+- `Start Date Confirmation`
+- `Department New Hire Announcement or Bypass Decision`
+- `ServiceNow Ticket Creation`
+- `Interview Notes`
+
+### Tools
+
+- `email_template_loader_tool`: loads approved markdown email templates before outbound messages.
+- `read_outlook_email_tool`: reads a mock inbound Outlook email by ID.
+- `send_outlook_email_tool`: sends a mock outbound Outlook email.
+- `read_candidate_details_workday_tool`: reads candidate and requisition details from mock Workday data.
+- `move_to_hire_workday_tool`: moves a candidate to hire in mock Workday data.
+- `update_candidate_profile_tool`: appends notes and attachment metadata to the mock Workday profile.
+- `create_workday_org_tool`: submits a mock supervisory org creation request for manager hires.
+- `payroll_start_dates_excel_agent`: reads payroll start-date options from the payroll workbook.
+- `offer_acceptance_processor_agent`: delegates offer acceptance downstream processing.
+- `orientation_facilitator_agent`: delegates orientation roster and interview training setup.
+- `it_onboarding_agent`: delegates provisioning recommendation and ServiceNow ticket update work.
+
+### Guardrails
+
+- `prompt_injection_and_malware_guardrail`: manager input guardrail for prompt injection and malware-style instructions.
+- `read_outlook_email_tool` output guardrails: prompt-injection/malware and request relevance.
+- `send_outlook_email_tool` input guardrail: content moderation.
+- `update_candidate_profile_tool` input guardrail: content moderation.
 
 ## Offer Acceptance Processor Agent
 
 Defined in `offer_acceptance.py`.
 
-Role:
+Purpose:
 
-- Handles the downstream operational work after an offer is accepted.
-- Starts the background check when the required candidate and requisition details are available.
-- Updates relocation tracking when relocation applies.
-- Reports the background-check status, relocation status, gaps, and escalation needs back to the manager.
+- Handles downstream offer-acceptance steps for the manager.
+- Starts the mock Mintz background check when required fields exist.
+- Updates the relocation tracker only when relocation is required.
+- Returns `OfferAcceptanceOutput` with background-check, relocation, escalation, and error status.
 
-Tools:
+### Tools
 
-- Background-check submission tool.
-- Relocation tracker Excel specialist as an agent-as-tool.
+- `submit_mintz_background_check_tool`: prints and returns a mock Mintz background-check submission.
+- `relocation_tracker_excel_agent`: creates or updates the relocation tracker workbook row.
+
+### Guardrails
+
+- No agent-level guardrails are configured.
+- `relocation_tracker_excel_agent` enforces workbook allowlist access through scoped Excel tools.
 
 ## Orientation Facilitator Agent
 
 Defined in `orientation_facilitator.py`.
 
-Role:
+Purpose:
 
-- Registers the new hire for required orientation activities.
-- Determines whether Day 2 training applies based on department.
-- Updates calendar roster details without duplicating existing entries.
-- Updates manager interview training documentation when the hire is a manager.
-- Reports orientation, training, gaps, and escalation needs back to the manager.
+- Registers new hires for Day 1 Orientation.
+- Adds Day 2 Orientation only for departments that require it.
+- Updates manager interview training documentation for manager hires.
+- Returns `OrientationFacilitatorOutput` with Day 1, Day 2, interview-training, escalation, and error status.
 
-Tools:
+### Tools
 
-- Outlook calendar tools for finding, reading, and updating orientation events.
-- Interview training Excel specialist as an agent-as-tool.
+- `list_outlook_events_tool`: lists mock orientation calendar events.
+- `get_outlook_event_tool`: reads one mock orientation calendar event.
+- `update_outlook_event_description_tool`: updates an event description with roster details.
+- `interview_training_excel_agent`: creates or updates the manager interview training workbook row.
+
+### Guardrails
+
+- No agent-level guardrails are configured.
+- `update_outlook_event_description_tool` input guardrail: content moderation.
+- `interview_training_excel_agent` enforces workbook allowlist access through scoped Excel tools.
 
 ## IT Onboarding Agent
 
 Defined in `it_onboarding.py`.
 
-Role:
+Purpose:
 
 - Produces Service Desk provisioning recommendations for application access and mobile phone needs.
-- Uses the provisioning matrix as the primary source of truth.
-- Uses supporting persona guidance only when the matrix is ambiguous or incomplete.
-- Updates or confirms the recommendation on the ServiceNow-style ticket.
-- Reports ticket status, match basis, provisioning recommendation, gaps, and escalation needs back to the manager.
+- Uses the provisioning matrix workbook as the primary source.
+- Uses the persona library only as fallback or tie-breaker.
+- Adds or confirms a structured recommendation block on the ServiceNow ticket.
+- Returns `ITOnboardingOutput` with ticket, employee, match, provisioning, escalation, and error status.
 
-Tools:
+### Tools
 
-- ServiceNow-style ticket tools for finding, reading, and commenting on tickets.
-- Persona-library guidance when fallback context is needed.
-- Provisioning matrix Excel specialist as an agent-as-tool.
+- `persona_library_loader_tool`: loads persona guidance when the matrix is ambiguous or incomplete.
+- `list_servicenow_tickets_tool`: lists mock ServiceNow tickets.
+- `get_servicenow_ticket_tool`: reads one mock ServiceNow ticket.
+- `add_servicenow_ticket_comment_tool`: appends a recommendation comment to a mock ServiceNow ticket.
+- `provisioning_matrix_excel_agent`: reads the provisioning matrix workbook.
 
-## Excel Specialists
+### Guardrails
+
+- No agent-level guardrails are configured.
+- `list_servicenow_tickets_tool` output guardrail: prompt-injection/malware detection.
+- `get_servicenow_ticket_tool` output guardrail: prompt-injection/malware detection.
+- `add_servicenow_ticket_comment_tool` input guardrail: content moderation.
+- `provisioning_matrix_excel_agent` enforces workbook allowlist access through scoped Excel tools.
+
+## Excel Agent
 
 Defined in `excel_specialist.py`.
 
-Role:
+Purpose:
 
-- Encapsulate workbook-specific operations behind specialized agents.
-- Let business agents request workbook inspection or updates without learning low-level Excel operations.
-- Restrict each Excel specialist to the workbook and operations appropriate for its workflow.
+- Creates reusable workbook specialists with scoped local Excel tools.
+- Supports read-only and limited-write modes.
+- Returns `ExcelAgentOutput` with `summary`, `workbooks`, `findings`, `changes`, and `gaps`.
 
-Examples in this package:
+### Tools
 
-- Payroll start-date lookup for the manager.
-- Relocation tracker updates for offer acceptance.
-- Interview training tracker updates for orientation.
-- Provisioning matrix reads for IT onboarding.
+- Read-only Excel tools: workbook metadata, range reads, merged-cell reads, formula validation, range validation, and data-validation reads.
+- Limited-write Excel tools: row insertion, row deletion, and targeted cell writes.
+- Full Excel registry: formulas, formatting, charts, pivots, tables, workbook operations, worksheet operations, range operations, row operations, and column operations.
 
-## Guardrails
+### Guardrails
 
-Guardrails should be added where untrusted or risky content crosses workflow boundaries.
-
-Guardrail responsibilities:
-
-- Protect agent inputs from prompt injection, malware-like instructions, or malicious content embedded in emails, tickets, comments, attachments, or workbook text.
-- Protect tool inputs before the system writes to email, Workday-style records, ServiceNow-style tickets, calendars, or workbooks.
-- Protect tool outputs when external or semi-external content is read back into the agent context.
-- Keep workbook agents scoped to allowed files and safe operation modes.
-
-Guardrails are not a replacement for good prompts. The prompt should still tell each agent what data is safe to use, what must not be invented, when to avoid duplicate writes, and when to escalate to a human.
+- No agent-level guardrails are configured.
+- Workbook allowlists restrict each Excel agent to configured absolute paths under `data/runtime/excels/`.
+- Read-only agents cannot modify workbooks.
