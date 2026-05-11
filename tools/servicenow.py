@@ -1,8 +1,11 @@
+import base64
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
+import httpx
 from agents import function_tool
 from pydantic import BaseModel, Field
 
@@ -144,6 +147,23 @@ class ServiceNowTicketCommentUpdateResult(BaseModel):
     ]
 
 
+class ServiceNowTicketCreateResult(BaseModel):
+    """Result returned after creating a new ServiceNow ticket."""
+
+    status: Annotated[
+        Literal["created"],
+        Field(..., description="Outcome of the ticket creation."),
+    ]
+    ticket: Annotated[
+        ServiceNowTicketRecord,
+        Field(..., description="Newly created ticket payload."),
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Local JSON helpers (fallback when SERVICENOW_BASE_URL is not set)
+# ---------------------------------------------------------------------------
+
 def _read_json_file(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -174,9 +194,142 @@ def _build_comment(author: str, text: str) -> ServiceNowTicketComment:
     return ServiceNowTicketComment(author=author, timestamp=timestamp, text=text)
 
 
+# ---------------------------------------------------------------------------
+# HTTP client helpers (used when SERVICENOW_BASE_URL is set)
+# ---------------------------------------------------------------------------
+
+def _get_base_url() -> str | None:
+    return os.environ.get("SERVICENOW_BASE_URL", "").strip() or None
+
+
+def _get_auth_headers() -> dict[str, str]:
+    email = os.environ.get("SERVICENOW_AGENT_EMAIL", "agent.taylor@service-now.local")
+    token = base64.b64encode(email.encode()).decode()
+    return {"Authorization": f"Bearer {token}"}
+
+
+def _map_replit_ticket_to_record(data: dict[str, Any]) -> dict[str, Any]:
+    """Translate a Replit API ticket object to our ServiceNowTicketRecord shape."""
+    requester = data.get("requester") or {}
+    comments = [
+        {
+            "author": c.get("author", {}).get("displayName", ""),
+            "timestamp": c.get("createdAt", ""),
+            "text": c.get("body", ""),
+        }
+        for c in data.get("comments", [])
+    ]
+    return {
+        "ticket_number": data["id"],  # UUID — used for subsequent API calls
+        "scenario_id": "",
+        "candidate_number": "",
+        "requisition_number": "",
+        "opened_at": data.get("createdAt", ""),
+        "state": data.get("status", "NEW"),
+        "request_type": (data.get("category") or {}).get("name", "general"),
+        "short_description": f"[{data.get('number', '')}] {data.get('title', '')}",
+        "description": data.get("description", ""),
+        "assignment_group": (data.get("assignee") or {}).get("displayName", "Unassigned"),
+        "requested_for": {
+            "name": requester.get("displayName", ""),
+            "email": requester.get("email"),
+        },
+        "requester": {
+            "name": requester.get("displayName", ""),
+            "email": requester.get("email"),
+        },
+        "current_comments": comments,
+        "existing_recommendation_block": None,
+    }
+
+
+_cached_category_id: str | None = None
+
+
+async def _http_get_default_category_id() -> str:
+    env_id = os.environ.get("SERVICENOW_CATEGORY_ID", "").strip()
+    if env_id:
+        return env_id
+    global _cached_category_id
+    if _cached_category_id:
+        return _cached_category_id
+    base = _get_base_url()
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.get(
+            f"{base}/api/categories", headers=_get_auth_headers()
+        )
+        response.raise_for_status()
+        cats = response.json()
+    active = [c for c in cats if c.get("active", True)]
+    _cached_category_id = active[0]["id"]
+    return _cached_category_id
+
+
+async def _http_list_tickets() -> list[dict[str, Any]]:
+    base = _get_base_url()
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.get(
+            f"{base}/api/tickets", headers=_get_auth_headers()
+        )
+        response.raise_for_status()
+        data = response.json()
+    raw = data if isinstance(data, list) else data.get("tickets", data.get("result", []))
+    return [_map_replit_ticket_to_record(t) for t in raw]
+
+
+async def _http_get_ticket(ticket_id: str) -> dict[str, Any]:
+    base = _get_base_url()
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.get(
+            f"{base}/api/tickets/{ticket_id}", headers=_get_auth_headers()
+        )
+        response.raise_for_status()
+        data = response.json()
+    return _map_replit_ticket_to_record(data.get("result", data))
+
+
+async def _http_create_ticket(payload: dict[str, Any]) -> dict[str, Any]:
+    """Translate our internal payload to Replit's required shape and POST."""
+    base = _get_base_url()
+    category_id = await _http_get_default_category_id()
+    replit_payload = {
+        "title": (payload.get("short_description") or "New HR ticket")[:200],
+        "description": (payload.get("description") or "HR onboarding request.")[:5000],
+        "categoryId": category_id,
+        "priority": "MEDIUM",
+    }
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.post(
+            f"{base}/api/tickets", json=replit_payload, headers=_get_auth_headers()
+        )
+        response.raise_for_status()
+        data = response.json()
+    return _map_replit_ticket_to_record(data.get("result", data))
+
+
+async def _http_add_comment(ticket_id: str, author: str, text: str) -> dict[str, Any]:
+    base = _get_base_url()
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.post(
+            f"{base}/api/tickets/{ticket_id}/comments",
+            json={"body": text, "internal": False},
+            headers=_get_auth_headers(),
+        )
+        response.raise_for_status()
+        data = response.json()
+    return data.get("result", data)
+
+
+# ---------------------------------------------------------------------------
+# Function tools
+# ---------------------------------------------------------------------------
+
 @function_tool(tool_output_guardrails=[tool_prompt_injection_and_malware_guardrail])
 async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
-    """List all mock ServiceNow tickets.
+    """List all ServiceNow tickets.
+
+    When SERVICENOW_BASE_URL is set, fetches live tickets from the Replit mock API.
+    Otherwise reads from the local JSON file.
 
     Args:
         None.
@@ -184,6 +337,12 @@ async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
     Returns:
         ServiceNowTicketList containing all stored tickets.
     """
+    if _get_base_url():
+        raw_tickets = await _http_list_tickets()
+        tickets = [ServiceNowTicketRecord.model_validate(t) for t in raw_tickets]
+        tickets.sort(key=lambda t: t.ticket_number)
+        return ServiceNowTicketList(count=len(tickets), tickets=tickets)
+
     _, tickets_by_number = _load_tickets_data()
     tickets = [
         ServiceNowTicketRecord.model_validate(ticket)
@@ -197,23 +356,131 @@ async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
 async def get_servicenow_ticket_tool(
     ticket_number: Annotated[
         str,
-        Field(..., description="Ticket number from the mock ServiceNow data."),
+        Field(..., description="Ticket number to retrieve."),
     ],
 ) -> ServiceNowTicketRecord:
-    """Get a mock ServiceNow ticket by its ticket number.
+    """Get a ServiceNow ticket by its ticket number.
+
+    When SERVICENOW_BASE_URL is set, fetches from the Replit mock API.
+    Otherwise reads from the local JSON file.
 
     Args:
-        ticket_number: Ticket number to retrieve from the stored mock ServiceNow data.
+        ticket_number: Ticket number to retrieve.
 
     Returns:
         ServiceNowTicketRecord for the requested ticket.
     """
+    if _get_base_url():
+        data = await _http_get_ticket(ticket_number)
+        return ServiceNowTicketRecord.model_validate(data)
+
     _, tickets_by_number = _load_tickets_data()
     ticket_data = tickets_by_number.get(ticket_number)
     if ticket_data is None:
         raise ValueError(f"ServiceNow ticket `{ticket_number}` was not found.")
-
     return _normalize_ticket_record(ticket_data)
+
+
+@function_tool
+async def create_servicenow_ticket_tool(
+    short_description: Annotated[
+        str,
+        Field(..., description="Short summary for the new ticket."),
+    ],
+    request_type: Annotated[
+        str,
+        Field(
+            ...,
+            description=(
+                "Request type. One of: it_access_request, offer_acceptance, "
+                "background_check, orientation, equipment_request."
+            ),
+        ),
+    ],
+    candidate_number: Annotated[
+        str,
+        Field(..., description="Candidate number associated with this ticket."),
+    ],
+    requisition_number: Annotated[
+        str,
+        Field(..., description="Requisition number associated with this ticket."),
+    ],
+    requested_for_name: Annotated[
+        str,
+        Field(..., description="Display name of the person the ticket is for."),
+    ],
+    requested_for_email: Annotated[
+        str | None,
+        Field(default=None, description="Email of the person the ticket is for."),
+    ] = None,
+    description: Annotated[
+        str,
+        Field(default="", description="Full ticket description."),
+    ] = "",
+    scenario_id: Annotated[
+        str,
+        Field(default="", description="Scenario identifier to tag on the ticket."),
+    ] = "",
+) -> ServiceNowTicketCreateResult:
+    """Create a new ServiceNow ticket for an HR onboarding milestone.
+
+    When SERVICENOW_BASE_URL is set, POSTs to the Replit mock API.
+    Otherwise writes directly to the local JSON file.
+
+    Args:
+        short_description: Short summary for the new ticket.
+        request_type: Category (it_access_request, offer_acceptance, background_check, etc.).
+        candidate_number: Candidate number for the ticket.
+        requisition_number: Requisition number for the ticket.
+        requested_for_name: Display name of the person the ticket is for.
+        requested_for_email: Email of the person the ticket is for.
+        description: Full ticket description.
+        scenario_id: Scenario identifier to tag on the ticket.
+
+    Returns:
+        ServiceNowTicketCreateResult with the newly created ticket.
+    """
+    opened_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    payload: dict[str, Any] = {
+        "short_description": short_description,
+        "request_type": request_type,
+        "candidate_number": candidate_number,
+        "requisition_number": requisition_number,
+        "description": description,
+        "scenario_id": scenario_id,
+        "opened_at": opened_at,
+        "state": "open",
+        "assignment_group": "IT Onboarding",
+        "requested_for": {"name": requested_for_name, "email": requested_for_email},
+        "requester": {"name": DEFAULT_COMMENT_AUTHOR, "email": "hroperations@bci.ca"},
+        "current_comments": [],
+        "existing_recommendation_block": None,
+    }
+
+    if _get_base_url():
+        result_data = await _http_create_ticket(payload)
+        ticket = ServiceNowTicketRecord.model_validate(result_data)
+    else:
+        # Assign a local ticket number and persist to the JSON file.
+        data, tickets_by_number = _load_tickets_data()
+        existing_nums = [
+            int(k.replace("RITM", "")) for k in tickets_by_number if k.startswith("RITM")
+        ]
+        next_num = max(existing_nums, default=0) + 1
+        ticket_number = f"RITM{next_num:07d}"
+        payload["ticket_number"] = ticket_number
+        tickets_by_number[ticket_number] = payload
+        _write_json_file(SERVICENOW_TICKETS_DATA_PATH, data)
+        ticket = ServiceNowTicketRecord.model_validate(payload)
+
+    print("\n[ServiceNow Ticket Created] -----------------------------------------")
+    print(f"Ticket Number  : {ticket.ticket_number}")
+    print(f"Request Type   : {ticket.request_type}")
+    print(f"Requested For  : {ticket.requested_for.name}")
+    print(f"Short Desc     : {ticket.short_description}")
+    print("[ServiceNow Ticket Created] -----------------------------------------\n")
+
+    return ServiceNowTicketCreateResult(status="created", ticket=ticket)
 
 
 @function_tool(tool_input_guardrails=[content_moderation_guardrail])
@@ -234,36 +501,42 @@ async def add_servicenow_ticket_comment_tool(
         ),
     ] = DEFAULT_COMMENT_AUTHOR,
 ) -> ServiceNowTicketCommentUpdateResult:
-    """Append a new comment to an existing mock ServiceNow ticket.
+    """Append a new comment to an existing ServiceNow ticket.
 
-    This tool adds a comment entry to the ticket and does not modify the ticket
-    description.
+    When SERVICENOW_BASE_URL is set, POSTs to the Replit mock API.
+    Otherwise writes directly to the local JSON file.
 
     Args:
-        ticket_number: Ticket number to update in the stored mock ServiceNow data.
-        comment_text: New comment text to append to the ticket.
-        author: Display name to store as the comment author.
+        ticket_number: Ticket number to update.
+        comment_text: New comment text to append.
+        author: Display name for the comment author.
 
     Returns:
         ServiceNowTicketCommentUpdateResult containing the updated ticket and the
         newly added comment.
     """
-    data, tickets_by_number = _load_tickets_data()
-    ticket_data = tickets_by_number.get(ticket_number)
-    if ticket_data is None:
-        raise ValueError(f"ServiceNow ticket `{ticket_number}` was not found.")
-
-    comments = ticket_data.setdefault("current_comments", [])
-    if not isinstance(comments, list):
-        raise ValueError(
-            f"ServiceNow ticket `{ticket_number}` has invalid `current_comments` data."
-        )
-
     added_comment = _build_comment(author=author, text=comment_text)
-    comments.append(added_comment.model_dump())
-    _write_json_file(SERVICENOW_TICKETS_DATA_PATH, data)
 
-    updated_ticket = _normalize_ticket_record(ticket_data)
+    if _get_base_url():
+        await _http_add_comment(ticket_number, author=author, text=comment_text)
+        ticket_data = await _http_get_ticket(ticket_number)
+        updated_ticket = ServiceNowTicketRecord.model_validate(ticket_data)
+    else:
+        data, tickets_by_number = _load_tickets_data()
+        ticket_data = tickets_by_number.get(ticket_number)
+        if ticket_data is None:
+            raise ValueError(f"ServiceNow ticket `{ticket_number}` was not found.")
+
+        comments = ticket_data.setdefault("current_comments", [])
+        if not isinstance(comments, list):
+            raise ValueError(
+                f"ServiceNow ticket `{ticket_number}` has invalid `current_comments` data."
+            )
+
+        comments.append(added_comment.model_dump())
+        _write_json_file(SERVICENOW_TICKETS_DATA_PATH, data)
+        updated_ticket = _normalize_ticket_record(ticket_data)
+
     print("\n[ServiceNow Ticket Update] ------------------------------------------")
     print(f"Ticket Number : {updated_ticket.ticket_number}")
     print(f"Author        : {added_comment.author}")

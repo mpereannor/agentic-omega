@@ -43,6 +43,13 @@ from .servicenow import (
 )
 from .workday import (
     create_workday_org_tool,
+    decide_workday_leave_tool,
+    decide_workday_timesheet_tool,
+    get_workday_dashboard_tool,
+    get_workday_employee_tool,
+    list_workday_employees_tool,
+    list_workday_leave_requests_tool,
+    list_workday_timesheets_tool,
     move_to_hire_workday_tool,
     read_candidate_details_workday_tool,
     update_candidate_profile_tool,

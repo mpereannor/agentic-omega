@@ -209,6 +209,6 @@ async def eval_job():
 
     items = list(_iter_trace_items(TRACES_DIR))
     dataset_path = _write_dataset(items, OUT_FILE)
-    print(f"✅ Wrote {len(items)} trace rows to {dataset_path}")
+    print(f"[OK] Wrote {len(items)} trace rows to {dataset_path}")
 
     _create_eval(dataset_path)

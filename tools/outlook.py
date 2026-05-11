@@ -1,4 +1,8 @@
 import json
+import os
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -273,6 +277,30 @@ def _normalize_email_record(email_data: dict[str, Any]) -> OutlookEmailRecord:
     )
 
 
+def _send_via_gmail(
+    to: list[str],
+    subject: str | None,
+    text: str | None,
+    cc: list[str],
+    user: str,
+    app_password: str,
+    from_name: str,
+) -> None:
+    msg = MIMEMultipart()
+    msg["From"] = f"{from_name} <{user}>"
+    msg["To"] = ", ".join(to)
+    msg["Subject"] = subject or "(no subject)"
+    if cc:
+        msg["Cc"] = ", ".join(cc)
+    msg.attach(MIMEText(text or "", "plain"))
+    recipients = to + cc
+    with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
+        smtp.starttls()
+        smtp.login(user, app_password)
+        smtp.sendmail(user, recipients, msg.as_string())
+    print(f"[Gmail SMTP] sent to {', '.join(to)}")
+
+
 @function_tool(
     tool_input_guardrails=[content_moderation_guardrail],
 )
@@ -283,7 +311,7 @@ async def send_outlook_email_tool(
     cc: list[str] | None = None,
     attachments: list[str] | None = None,
 ) -> SentEmail:
-    """Send a mock Outlook email and print the emulated dispatch details.
+    """Send an email via SendGrid (when SENDGRID_API_KEY is set) or print a mock dispatch.
 
     Args:
         to: Primary recipient email addresses.
@@ -293,31 +321,47 @@ async def send_outlook_email_tool(
         attachments: Optional attachment file paths.
 
     Returns:
-        SentEmail containing the normalized mock outbound email payload.
+        SentEmail containing the normalized outbound email payload.
     """
     cc_list = list() if cc is None else cc
     attachments_list = list() if attachments is None else attachments
 
-    to_display = ", ".join(to) if to else "[no recipients]"
-    cc_display = ", ".join(cc_list) if cc_list else "[none]"
-    attachments_display = ", ".join(attachments_list) if attachments_list else "[none]"
-    subject_display = subject or "[no subject]"
+    gmail_user = os.environ.get("GMAIL_USER", "").strip()
+    gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    from_name = os.environ.get("GMAIL_FROM_NAME", "BCI HR Operations").strip()
+    from_email = gmail_user or SENDER_EMAIL
 
-    print("\n📧 [Email Dispatch] --------------------------------------------------")
-    print(f"   From       : {SENDER_EMAIL}")
-    print(f"   To         : {to_display}")
-    print(f"   CC         : {cc_display}")
-    print(f"   Subject    : {subject_display}")
-    print(f"   Attachments: {attachments_display}")
-    if text:
-        print("\n📝 [Email Dispatch] Body:")
-        print(text)
+    if gmail_user and gmail_app_password:
+        _send_via_gmail(
+            to=to,
+            subject=subject,
+            text=text,
+            cc=cc_list,
+            user=gmail_user,
+            app_password=gmail_app_password,
+            from_name=from_name,
+        )
     else:
-        print("\n📝 [Email Dispatch] Body: [empty]")
-    print("📧 [Email Dispatch] --------------------------------------------------\n")
+        to_display = ", ".join(to) if to else "[no recipients]"
+        cc_display = ", ".join(cc_list) if cc_list else "[none]"
+        attachments_display = ", ".join(attachments_list) if attachments_list else "[none]"
+        subject_display = subject or "[no subject]"
+
+        print("\n[EMAIL] --------------------------------------------------")
+        print(f"   From       : {from_name} <{from_email}>")
+        print(f"   To         : {to_display}")
+        print(f"   CC         : {cc_display}")
+        print(f"   Subject    : {subject_display}")
+        print(f"   Attachments: {attachments_display}")
+        if text:
+            print("\n[EMAIL BODY]")
+            print(text)
+        else:
+            print("\n[EMAIL BODY] (empty)")
+        print("[EMAIL] --------------------------------------------------\n")
 
     return SentEmail(
-        sender=SENDER_EMAIL,
+        sender=from_email,
         to=to,
         subject=subject,
         text=text,

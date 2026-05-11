@@ -1,3 +1,7 @@
+import sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 import argparse
 import asyncio
 import json
@@ -137,7 +141,17 @@ def main() -> None:
         default="regular_employee_relocation_bypass_interview_notes",
         help="Scenario ID from scenarios.json to run.",
     )
+    parser.add_argument(
+        "--api",
+        action="store_true",
+        help="Start the FastAPI server on http://localhost:8000",
+    )
     args = parser.parse_args()
+
+    if args.api:
+        import uvicorn
+        uvicorn.run("api.server:app", host="0.0.0.0", port=8000, reload=True)
+        return
 
     if args.payload:
         payload_path = Path(args.payload)
