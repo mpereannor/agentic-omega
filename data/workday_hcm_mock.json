@@ -1,0 +1,162 @@
+{
+  "employees": [
+    {
+      "id": "emp-001",
+      "employeeNumber": "EMP-001",
+      "firstName": "Daniel",
+      "lastName": "Foster",
+      "email": "daniel.foster@gmail.com",
+      "workEmail": "daniel.foster@bci.ca",
+      "hireDate": "2019-06-01",
+      "employmentStatus": "active",
+      "department": { "id": "dept-fin", "name": "Finance - Procurement", "code": "FIN-2410" },
+      "jobPosition": { "title": "Director, Procurement", "level": "M3" },
+      "manager": { "id": "emp-005", "firstName": "Sarah", "lastName": "Kim" }
+    },
+    {
+      "id": "emp-002",
+      "employeeNumber": "EMP-002",
+      "firstName": "Priya",
+      "lastName": "Patel",
+      "email": "priya.patel@gmail.com",
+      "workEmail": "priya.patel@bci.ca",
+      "hireDate": "2020-03-15",
+      "employmentStatus": "active",
+      "department": { "id": "dept-hr", "name": "Human Resources - Business Partnerships", "code": "HR-3300" },
+      "jobPosition": { "title": "VP, Human Resources", "level": "VP" },
+      "manager": { "id": "emp-005", "firstName": "Sarah", "lastName": "Kim" }
+    },
+    {
+      "id": "emp-003",
+      "employeeNumber": "EMP-003",
+      "firstName": "Samantha",
+      "lastName": "Lee",
+      "email": "samantha.lee@gmail.com",
+      "workEmail": "samantha.lee@bci.ca",
+      "hireDate": "2018-09-10",
+      "employmentStatus": "active",
+      "department": { "id": "dept-pe", "name": "Private Equity", "code": "PE-5200" },
+      "jobPosition": { "title": "Managing Director, Private Equity", "level": "MD" },
+      "manager": { "id": "emp-005", "firstName": "Sarah", "lastName": "Kim" }
+    },
+    {
+      "id": "emp-004",
+      "employeeNumber": "EMP-004",
+      "firstName": "Sofia",
+      "lastName": "Meyer",
+      "email": "sofia.meyer@gmail.com",
+      "workEmail": "sofia.meyer@bci.ca",
+      "hireDate": "2021-11-01",
+      "employmentStatus": "on_leave",
+      "department": { "id": "dept-hr", "name": "Human Resources - Business Partnerships", "code": "HR-3300" },
+      "jobPosition": { "title": "HR Technician", "level": "P2" },
+      "manager": { "id": "emp-002", "firstName": "Priya", "lastName": "Patel" }
+    },
+    {
+      "id": "emp-005",
+      "employeeNumber": "EMP-005",
+      "firstName": "Sarah",
+      "lastName": "Kim",
+      "email": "sarah.kim@gmail.com",
+      "workEmail": "sarah.kim@bci.ca",
+      "hireDate": "2015-01-12",
+      "employmentStatus": "active",
+      "department": { "id": "dept-exec", "name": "Executive Office", "code": "EXEC-0001" },
+      "jobPosition": { "title": "Chief People Officer", "level": "C" },
+      "manager": null
+    }
+  ],
+  "leave_requests": [
+    {
+      "id": "leave-001",
+      "employeeId": "emp-004",
+      "startDate": "2026-05-12",
+      "endDate": "2026-05-30",
+      "totalDays": 15.0,
+      "status": "pending",
+      "reason": "Maternity leave",
+      "approverNote": null,
+      "decidedAt": null,
+      "employee": { "id": "emp-004", "firstName": "Sofia", "lastName": "Meyer" },
+      "leaveType": { "id": "lt-mat", "name": "Maternity/Parental Leave" }
+    },
+    {
+      "id": "leave-002",
+      "employeeId": "emp-003",
+      "startDate": "2026-06-02",
+      "endDate": "2026-06-06",
+      "totalDays": 5.0,
+      "status": "approved",
+      "reason": "Vacation",
+      "approverNote": "Approved — enjoy your time off.",
+      "decidedAt": "2026-05-01T09:00:00-07:00",
+      "employee": { "id": "emp-003", "firstName": "Samantha", "lastName": "Lee" },
+      "leaveType": { "id": "lt-vac", "name": "Vacation" }
+    }
+  ],
+  "timesheets": [
+    {
+      "id": "ts-001",
+      "employeeId": "emp-001",
+      "weekStartDate": "2026-05-04",
+      "status": "submitted",
+      "totalHours": 40.0,
+      "approverNote": null,
+      "decidedAt": null,
+      "employee": { "id": "emp-001", "firstName": "Daniel", "lastName": "Foster" },
+      "entries": [
+        { "id": "tse-001a", "date": "2026-05-04", "hours": 8.0, "projectCode": "FIN-2410" },
+        { "id": "tse-001b", "date": "2026-05-05", "hours": 8.0, "projectCode": "FIN-2410" },
+        { "id": "tse-001c", "date": "2026-05-06", "hours": 8.0, "projectCode": "FIN-2410" },
+        { "id": "tse-001d", "date": "2026-05-07", "hours": 8.0, "projectCode": "FIN-2410" },
+        { "id": "tse-001e", "date": "2026-05-08", "hours": 8.0, "projectCode": "FIN-2410" }
+      ]
+    },
+    {
+      "id": "ts-002",
+      "employeeId": "emp-002",
+      "weekStartDate": "2026-05-04",
+      "status": "approved",
+      "totalHours": 37.5,
+      "approverNote": "Approved.",
+      "decidedAt": "2026-05-11T08:30:00-07:00",
+      "employee": { "id": "emp-002", "firstName": "Priya", "lastName": "Patel" },
+      "entries": [
+        { "id": "tse-002a", "date": "2026-05-04", "hours": 7.5, "projectCode": "HR-3300" },
+        { "id": "tse-002b", "date": "2026-05-05", "hours": 7.5, "projectCode": "HR-3300" },
+        { "id": "tse-002c", "date": "2026-05-06", "hours": 7.5, "projectCode": "HR-3300" },
+        { "id": "tse-002d", "date": "2026-05-07", "hours": 7.5, "projectCode": "HR-3300" },
+        { "id": "tse-002e", "date": "2026-05-08", "hours": 7.5, "projectCode": "HR-3300" }
+      ]
+    }
+  ],
+  "dashboard": {
+    "kpis": {
+      "headcount": 5,
+      "activeCount": 4,
+      "onLeaveCount": 1,
+      "pendingLeave": 1,
+      "pendingTimesheets": 1,
+      "openReviews": 2,
+      "newHires30d": 1,
+      "terminations30d": 0,
+      "deptCount": 4
+    },
+    "byDepartment": [
+      { "department": "Finance - Procurement", "count": 1 },
+      { "department": "Human Resources - Business Partnerships", "count": 2 },
+      { "department": "Private Equity", "count": 1 },
+      { "department": "Executive Office", "count": 1 }
+    ],
+    "byStatus": [
+      { "status": "active", "count": 4 },
+      { "status": "on_leave", "count": 1 }
+    ],
+    "recentHires": [
+      { "id": "emp-004", "firstName": "Sofia", "lastName": "Meyer", "hireDate": "2021-11-01" }
+    ],
+    "pendingApprovals": [
+      { "id": "leave-001", "employeeId": "emp-004", "startDate": "2026-05-12", "endDate": "2026-05-30", "status": "pending" }
+    ]
+  }
+}

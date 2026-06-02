@@ -1,6 +1,13 @@
-import sys
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+import sys, os
+
+# Propagate UTF-8 mode to StatReload child processes (inherited at subprocess startup)
+os.environ["PYTHONUTF8"] = "1"
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 import argparse
 import asyncio
@@ -10,7 +17,6 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from scripts.reset_runtime_data import restore_runtime_data
 from agents import Runner, SQLiteSession, trace
 from agents.exceptions import (
     InputGuardrailTripwireTriggered,
@@ -28,9 +34,6 @@ from utils import (
 
 AGENT_MAX_TURNS = 25
 load_dotenv(override=True)
-
-# Rebuild mutable fixtures before agents resolve their allowlisted data paths.
-_ = restore_runtime_data()
 
 from custom_agents import ManagerOutput, create_manager_agent
 
@@ -83,6 +86,9 @@ async def run_manager(
 async def run_manager_inputs(
     inputs: list[dict[str, Any]], scenario: str | None = None
 ) -> None:
+    for _f in Path("traces_logs").glob("trace*.json"):
+        _f.unlink(missing_ok=True)
+
     run_hooks = setup_run_hooks(verbose=False)
     trace_id: str | None = None
     session_id: str | None = None
@@ -146,7 +152,17 @@ def main() -> None:
         action="store_true",
         help="Start the FastAPI server on http://localhost:8000",
     )
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="Restore runtime data fixtures to their initial state before running.",
+    )
     args = parser.parse_args()
+
+    if args.reset:
+        from scripts.reset_runtime_data import restore_runtime_data
+        restore_runtime_data()
+        print("[Reset] Runtime data restored to initial fixtures.")
 
     if args.api:
         import uvicorn

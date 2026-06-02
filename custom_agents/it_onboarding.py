@@ -45,6 +45,7 @@ Rules:
 - Use the persona library only as a fallback or tie-breaker when the matrix is ambiguous or incomplete. Load it with `persona_library_loader_tool`, and label that fallback in your summary.
 - Treat `iPhone/Android (standard)` as `Yes - standard mobile phone`.
 - Treat `iPhone/Android (by request)` as `No - not standard; optional by request` unless the matched row clearly says the mobile phone is standard.
+- Never use emoji or special Unicode characters in any text output, emails, summaries, or tool call arguments.
 
 Procedure:
 1. Validate the manager handoff and build the employee full name.

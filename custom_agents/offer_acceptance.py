@@ -44,6 +44,7 @@ Output expectations:
 - `relocation_tracker_status` must be one of `Created`, `Updated`, `Not applicable`, or `Failed`.
 - `escalation_required` must be true only when human intervention is needed.
 - `escalation_summary` should include the failed step and the exact blocking error when escalation is required.
+- Never use emoji or special Unicode characters in any text output, emails, summaries, or tool call arguments.
 """.strip()
 
 

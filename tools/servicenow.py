@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -194,6 +195,58 @@ def _build_comment(author: str, text: str) -> ServiceNowTicketComment:
     return ServiceNowTicketComment(author=author, timestamp=timestamp, text=text)
 
 
+_UUID_RE = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE
+)
+
+
+def _is_uuid(s: str) -> bool:
+    return bool(_UUID_RE.match(s))
+
+
+async def _find_or_create_real_ticket_uuid(
+    ticket_number: str, local_ticket: dict[str, Any]
+) -> str:
+    """Return the real API UUID for a RITM-format ticket number.
+
+    Searches existing real tickets for one whose title contains the RITM marker.
+    Creates a new ticket in the real API if none is found.
+    """
+    base = _get_base_url()
+    marker = f"[{ticket_number}]"
+    async with httpx.AsyncClient(timeout=10) as client:
+        r = await client.get(f"{base}/api/tickets", headers=_get_auth_headers())
+        r.raise_for_status()
+        tickets = r.json()
+    for t in tickets:
+        if marker in t.get("title", ""):
+            return t["id"]
+    # Not found — create a matching ticket in the real API.
+    category_id = await _http_get_default_category_id()
+    short_desc = local_ticket.get("short_description", ticket_number)
+    desc = local_ticket.get("description", "")
+    if len(desc) < 5:
+        desc = f"IT onboarding request: {short_desc}"
+    async with httpx.AsyncClient(timeout=10) as client:
+        r = await client.post(
+            f"{base}/api/tickets",
+            json={
+                "title": f"{marker} {short_desc}"[:200],
+                "description": desc[:5000],
+                "categoryId": category_id,
+                "priority": "MEDIUM",
+            },
+            headers=_get_auth_headers(),
+        )
+        r.raise_for_status()
+        created = r.json()
+    print(
+        f"\n[ServiceNow] Created real ticket {created['number']} for {ticket_number}"
+        f" (UUID: {created['id'][:8]}...)\n"
+    )
+    return created["id"]
+
+
 # ---------------------------------------------------------------------------
 # HTTP client helpers (used when SERVICENOW_BASE_URL is set)
 # ---------------------------------------------------------------------------
@@ -277,8 +330,16 @@ async def _http_list_tickets() -> list[dict[str, Any]]:
     return [_map_replit_ticket_to_record(t) for t in raw]
 
 
-async def _http_get_ticket(ticket_id: str) -> dict[str, Any]:
+async def _http_get_ticket(
+    ticket_id: str, local_ticket: dict[str, Any] | None = None
+) -> dict[str, Any]:
     base = _get_base_url()
+    if not _is_uuid(ticket_id):
+        if local_ticket is None:
+            raise ValueError(
+                f"Cannot resolve non-UUID ticket ID {ticket_id!r} without local ticket data."
+            )
+        ticket_id = await _find_or_create_real_ticket_uuid(ticket_id, local_ticket)
     async with httpx.AsyncClient(timeout=10) as client:
         response = await client.get(
             f"{base}/api/tickets/{ticket_id}", headers=_get_auth_headers()
@@ -307,8 +368,20 @@ async def _http_create_ticket(payload: dict[str, Any]) -> dict[str, Any]:
     return _map_replit_ticket_to_record(data.get("result", data))
 
 
-async def _http_add_comment(ticket_id: str, author: str, text: str) -> dict[str, Any]:
+async def _http_add_comment(
+    ticket_id: str,
+    author: str,
+    text: str,
+    local_ticket: dict[str, Any] | None = None,
+) -> str:
+    """Post a comment and return the resolved UUID (used for the follow-up GET)."""
     base = _get_base_url()
+    if not _is_uuid(ticket_id):
+        if local_ticket is None:
+            raise ValueError(
+                f"Cannot resolve non-UUID ticket ID {ticket_id!r} without local ticket data."
+            )
+        ticket_id = await _find_or_create_real_ticket_uuid(ticket_id, local_ticket)
     async with httpx.AsyncClient(timeout=10) as client:
         response = await client.post(
             f"{base}/api/tickets/{ticket_id}/comments",
@@ -316,13 +389,69 @@ async def _http_add_comment(ticket_id: str, author: str, text: str) -> dict[str,
             headers=_get_auth_headers(),
         )
         response.raise_for_status()
-        data = response.json()
-    return data.get("result", data)
+    return ticket_id
 
 
 # ---------------------------------------------------------------------------
 # Function tools
 # ---------------------------------------------------------------------------
+
+async def create_new_scenario_ticket(
+    candidate_number: str,
+    requisition_number: str,
+    candidate_name: str,
+    scenario_id: str,
+) -> str:
+    """Create a fresh IT-onboarding ServiceNow ticket for a scenario run.
+
+    Returns the new ticket number (e.g. 'RITM0026004').
+    """
+    opened_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    short_description = f"IT Onboarding - {candidate_name} ({candidate_number})"
+    description = (
+        f"New hire IT onboarding ticket for {candidate_name}.\n"
+        f"Candidate: {candidate_number} | Requisition: {requisition_number}"
+    )
+    payload: dict[str, Any] = {
+        "short_description": short_description,
+        "request_type": "it_access_request",
+        "candidate_number": candidate_number,
+        "requisition_number": requisition_number,
+        "description": description,
+        "scenario_id": scenario_id,
+        "opened_at": opened_at,
+        "state": "open",
+        "assignment_group": "IT Onboarding",
+        "requested_for": {"name": candidate_name, "email": None},
+        "requester": {"name": DEFAULT_COMMENT_AUTHOR, "email": "hroperations@bci.ca"},
+        "current_comments": [],
+        "existing_recommendation_block": None,
+    }
+
+    if _get_base_url():
+        try:
+            result_data = await _http_create_ticket(payload)
+            ticket = ServiceNowTicketRecord.model_validate(result_data)
+            print(f"\n[ServiceNow] New ticket created via HTTP: {ticket.ticket_number}\n")
+            return ticket.ticket_number
+        except Exception as e:
+            print(f"[ServiceNow WARNING] HTTP ticket creation failed, falling back to local JSON: {e}")
+
+    data, tickets_by_number = _load_tickets_data()
+    existing_nums = [
+        int(k.replace("RITM", "")) for k in tickets_by_number if k.startswith("RITM")
+    ]
+    next_num = max(existing_nums, default=0) + 1
+    ticket_number = f"RITM{next_num:07d}"
+    payload["ticket_number"] = ticket_number
+    tickets_by_number[ticket_number] = payload
+    _write_json_file(SERVICENOW_TICKETS_DATA_PATH, data)
+
+    print(f"\n[ServiceNow] New ticket created locally: {ticket_number}")
+    print(f"  For: {candidate_name} ({candidate_number})\n")
+
+    return ticket_number
+
 
 @function_tool(tool_output_guardrails=[tool_prompt_injection_and_malware_guardrail])
 async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
@@ -338,10 +467,13 @@ async def list_servicenow_tickets_tool() -> ServiceNowTicketList:
         ServiceNowTicketList containing all stored tickets.
     """
     if _get_base_url():
-        raw_tickets = await _http_list_tickets()
-        tickets = [ServiceNowTicketRecord.model_validate(t) for t in raw_tickets]
-        tickets.sort(key=lambda t: t.ticket_number)
-        return ServiceNowTicketList(count=len(tickets), tickets=tickets)
+        try:
+            raw_tickets = await _http_list_tickets()
+            tickets = [ServiceNowTicketRecord.model_validate(t) for t in raw_tickets]
+            tickets.sort(key=lambda t: t.ticket_number)
+            return ServiceNowTicketList(count=len(tickets), tickets=tickets)
+        except Exception as e:
+            print(f"[ServiceNow WARNING] list_tickets HTTP call failed, falling back to local JSON: {e}")
 
     _, tickets_by_number = _load_tickets_data()
     tickets = [
@@ -370,15 +502,19 @@ async def get_servicenow_ticket_tool(
     Returns:
         ServiceNowTicketRecord for the requested ticket.
     """
-    if _get_base_url():
-        data = await _http_get_ticket(ticket_number)
-        return ServiceNowTicketRecord.model_validate(data)
-
     _, tickets_by_number = _load_tickets_data()
-    ticket_data = tickets_by_number.get(ticket_number)
-    if ticket_data is None:
+    local_ticket = tickets_by_number.get(ticket_number)
+
+    if _get_base_url():
+        try:
+            data = await _http_get_ticket(ticket_number, local_ticket)
+            return ServiceNowTicketRecord.model_validate(data)
+        except Exception as e:
+            print(f"[ServiceNow WARNING] get_ticket({ticket_number}) HTTP call failed, falling back to local JSON: {e}")
+
+    if local_ticket is None:
         raise ValueError(f"ServiceNow ticket `{ticket_number}` was not found.")
-    return _normalize_ticket_record(ticket_data)
+    return _normalize_ticket_record(local_ticket)
 
 
 @function_tool
@@ -518,24 +654,43 @@ async def add_servicenow_ticket_comment_tool(
     added_comment = _build_comment(author=author, text=comment_text)
 
     if _get_base_url():
-        await _http_add_comment(ticket_number, author=author, text=comment_text)
-        ticket_data = await _http_get_ticket(ticket_number)
-        updated_ticket = ServiceNowTicketRecord.model_validate(ticket_data)
-    else:
-        data, tickets_by_number = _load_tickets_data()
-        ticket_data = tickets_by_number.get(ticket_number)
-        if ticket_data is None:
-            raise ValueError(f"ServiceNow ticket `{ticket_number}` was not found.")
-
-        comments = ticket_data.setdefault("current_comments", [])
-        if not isinstance(comments, list):
-            raise ValueError(
-                f"ServiceNow ticket `{ticket_number}` has invalid `current_comments` data."
+        try:
+            _, tickets_by_number = _load_tickets_data()
+            local_ticket = tickets_by_number.get(ticket_number)
+            resolved_uuid = await _http_add_comment(
+                ticket_number, author=author, text=comment_text, local_ticket=local_ticket
             )
+            ticket_data = await _http_get_ticket(resolved_uuid)
+            updated_ticket = ServiceNowTicketRecord.model_validate(ticket_data)
 
-        comments.append(added_comment.model_dump())
-        _write_json_file(SERVICENOW_TICKETS_DATA_PATH, data)
-        updated_ticket = _normalize_ticket_record(ticket_data)
+            print("\n[ServiceNow Ticket Update] ------------------------------------------")
+            print(f"Ticket Number : {updated_ticket.ticket_number}")
+            print(f"Author        : {added_comment.author}")
+            print("Action        : comment added via HTTP API")
+            print("[ServiceNow Ticket Update] ------------------------------------------\n")
+
+            return ServiceNowTicketCommentUpdateResult(
+                status="comment_added",
+                ticket=updated_ticket,
+                added_comment=added_comment,
+            )
+        except Exception as e:
+            print(f"[ServiceNow WARNING] add_comment({ticket_number}) HTTP call failed, falling back to local JSON: {e}")
+
+    data, tickets_by_number = _load_tickets_data()
+    ticket_data = tickets_by_number.get(ticket_number)
+    if ticket_data is None:
+        raise ValueError(f"ServiceNow ticket `{ticket_number}` was not found.")
+
+    comments = ticket_data.setdefault("current_comments", [])
+    if not isinstance(comments, list):
+        raise ValueError(
+            f"ServiceNow ticket `{ticket_number}` has invalid `current_comments` data."
+        )
+
+    comments.append(added_comment.model_dump())
+    _write_json_file(SERVICENOW_TICKETS_DATA_PATH, data)
+    updated_ticket = _normalize_ticket_record(ticket_data)
 
     print("\n[ServiceNow Ticket Update] ------------------------------------------")
     print(f"Ticket Number : {updated_ticket.ticket_number}")

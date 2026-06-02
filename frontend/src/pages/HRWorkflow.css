@@ -1,0 +1,414 @@
+/* ===================================================================
+   HRWorkflow.css — HR Onboarding Workflow Visualization Page
+   =================================================================== */
+
+/* ---- Page shell ---- */
+.wfp-page {
+  padding: 32px 24px 80px;
+  min-height: calc(100vh - 72px);
+  background-image:
+    linear-gradient(rgba(0, 180, 197, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 197, 0.022) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---- Header ---- */
+.wfp-header {
+  margin-bottom: 28px;
+}
+
+.wfp-header__eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.wfp-header__title {
+  font-family: var(--mono);
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.wfp-header__sub {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+/* ---- Legend ---- */
+.wfp-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.wfp-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wfp-legend-swatch {
+  width: 22px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ---- Section label ---- */
+.wfp-section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wfp-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ---- Pipeline ---- */
+.wfp-pipeline {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 32px;
+  padding-top: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.wfp-pipeline::-webkit-scrollbar {
+  height: 4px;
+}
+
+.wfp-pipeline::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wfp-pipeline::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+/* ---- Step column ---- */
+.wfp-step-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 230px;
+  flex-shrink: 0;
+}
+
+/* ---- Step badge ---- */
+.wfp-step-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+/* ---- Step title ---- */
+.wfp-step-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  text-align: center;
+  opacity: 0.65;
+  padding: 0 4px;
+}
+
+/* ---- Brain icon ---- */
+.wfp-brain {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.75;
+}
+
+.wfp-brain__icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* ---- Action card (amber) ---- */
+.wfp-action-card {
+  width: 210px;
+  background: linear-gradient(rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.12)), var(--card);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-left: 3px solid rgba(245, 158, 11, 0.65);
+  border-radius: 6px;
+  padding: 12px 12px 11px;
+  opacity: 0;
+  animation:
+    wfpFadeInUp 0.45s ease forwards,
+    wfpAmberGlow 7s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i, 0) * 0.1s),
+    calc(var(--i, 0) * 0.8s + 0.6s);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wfp-action-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(245, 158, 11, 0.2),
+    0 0 16px rgba(245, 158, 11, 0.18),
+    0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Data card (violet) ---- */
+.wfp-data-card {
+  width: 192px;
+  background: linear-gradient(rgba(157, 115, 248, 0.12), rgba(157, 115, 248, 0.12)), var(--card);
+  border: 1px dashed rgba(157, 115, 248, 0.38);
+  border-radius: 6px;
+  padding: 10px 11px;
+  opacity: 0;
+  animation: wfpFadeInUp 0.45s ease forwards;
+  animation-delay: calc((var(--i, 0) + 0.5) * 0.1s);
+  transition: border-color 0.2s ease;
+}
+
+.wfp-data-card:hover {
+  border-color: rgba(157, 115, 248, 0.65);
+}
+
+/* ---- Output card (cyan) ---- */
+.wfp-output-card {
+  width: 192px;
+  background: linear-gradient(rgba(0, 180, 197, 0.11), rgba(0, 180, 197, 0.11)), var(--card);
+  border: 1px dashed rgba(0, 180, 197, 0.32);
+  border-radius: 6px;
+  padding: 10px 11px;
+  opacity: 0;
+  animation: wfpFadeInUp 0.45s ease forwards;
+  animation-delay: calc((var(--i, 0) + 1.0) * 0.1s);
+  transition: border-color 0.2s ease;
+}
+
+.wfp-output-card:hover {
+  border-color: rgba(0, 180, 197, 0.58);
+}
+
+/* ---- Card type label ---- */
+.wfp-card-type {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wfp-card-type--amber { color: #f59e0b; }
+.wfp-card-type--violet { color: #9d73f8; }
+.wfp-card-type--cyan   { color: var(--accent); }
+
+/* ---- Card list ---- */
+.wfp-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.wfp-card-list li {
+  padding: 2px 0 2px 12px;
+  position: relative;
+}
+
+.wfp-card-list--amber li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: rgba(245, 158, 11, 0.55);
+}
+
+.wfp-card-list--violet li::before {
+  content: '·';
+  position: absolute;
+  left: 3px;
+  font-size: 14px;
+  top: 0;
+  color: rgba(157, 115, 248, 0.55);
+}
+
+.wfp-card-list--cyan li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: rgba(0, 180, 197, 0.5);
+  font-size: 9px;
+  top: 3px;
+}
+
+/* ---- Vertical connector (action → data → output) ---- */
+.wfp-vert-conn {
+  width: 0;
+  height: 10px;
+  border-left: 1px dashed rgba(0, 180, 197, 0.28);
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.wfp-vert-conn--violet {
+  border-left-color: rgba(157, 115, 248, 0.28);
+}
+
+/* ---- Branch column ---- */
+.wfp-branch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.wfp-branch-item + .wfp-branch-item {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 14px;
+}
+
+/* ---- Connector wrapper ---- */
+.wfp-conn-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+
+/* ---- Connector (horizontal animated arrow) ---- */
+.wfp-conn {
+  flex-shrink: 0;
+  width: 48px;
+  height: 20px;
+  position: relative;
+}
+
+.wfp-conn__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 20px;
+  overflow: visible;
+}
+
+.wfp-conn__line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-opacity: 0.3;
+  stroke-dasharray: 5 4;
+  animation: wfpDashFlow 1.2s linear infinite;
+  animation-delay: calc(var(--ci, 0) * 0.28s);
+}
+
+.wfp-conn__tip {
+  stroke: rgba(0, 180, 197, 0.5);
+  stroke-width: 1.5;
+}
+
+.wfp-conn__arrowhead {
+  fill: rgba(0, 180, 197, 0.55);
+}
+
+.wfp-conn__particle {
+  position: absolute;
+  top: calc(50% - 2.5px);
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 5px var(--accent), 0 0 10px rgba(0, 180, 197, 0.45);
+  pointer-events: none;
+  animation: wfpParticle 2.2s linear infinite;
+  animation-delay: var(--pd, 0s);
+}
+
+/* ===================================================================
+   Keyframe Animations
+   =================================================================== */
+
+@keyframes wfpFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wfpAmberGlow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(245, 158, 11, 0.06), 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.2), 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+}
+
+@keyframes wfpDashFlow {
+  from { stroke-dashoffset: 18; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes wfpParticle {
+  0%   { transform: translateX(0);    opacity: 0; }
+  8%   { transform: translateX(4px);  opacity: 1; }
+  88%  { transform: translateX(44px); opacity: 1; }
+  100% { transform: translateX(48px); opacity: 0; }
+}

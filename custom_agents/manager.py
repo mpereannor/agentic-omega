@@ -23,7 +23,7 @@ from tools import (
 )
 
 MAX_TURNS_SPECIALIST = 18
-PAYROLL_EMAIL = "payroll@bci.ca"
+PAYROLL_EMAIL = "payrolll@bcil.ca"
 PRIVATE_EQUITY_ADMIN_EMAIL = "privateequityadmin.bcimc@bci.ca"
 TECHNOLOGY_ADMIN_EMAIL = "technologyadmin@bci.ca"
 CHELSEA_GAGNE_EMAIL = "Chelsea.gagne@bci.ca"
@@ -132,6 +132,7 @@ Rules:
 - Before drafting or sending any email, load the appropriate markdown template with `email_template_loader_tool` and follow it closely.
 - If no appropriate template exists for an email you need to send, record a template gap in the output and draft the smallest suitable email using the available guidance.
 - Use the loaded email templates as the base style for email communications, keeping the tone professional and concise.
+- Never use emoji or special Unicode characters in any text output, emails, summaries, or tool call arguments.
 
 Input handling:
 - The input is a JSON payload.
@@ -201,6 +202,7 @@ A) Offer Acceptance
 
 B) Background Check Completion
 - Update the case record flag for background check completion.
+- Write a brief structured note to the Workday candidate profile recording the background check completion (include email received timestamp, sender, and result) so the completion status persists across workflow turns.
 - Run the Prerequisite Check Procedure.
 
 C) Reference Check Completion
@@ -215,16 +217,19 @@ D) Start Date Confirmation
 - Run the Prerequisite Check Procedure.
 
 E) Department New Hire Announcement or Bypass Decision
-- Start this procedure only after all three prerequisites from B, C, and D are complete.
-- Move the candidate to hire in Workday.
-- If the candidate is a manager, use Workday Org Creator to create a supervisory org request.
-- Call the Orientation Facilitator Agent with the exact orientation handoff fields.
-- Load the `welcome_email` template with `email_template_loader_tool`.
-- Draft and send the welcome email to the employee personal email.
-- CC the department admin and manager.
-- If `private_equity_hire` is true, also CC `{PRIVATE_EQUITY_ADMIN_EMAIL}`.
-- If `technology_hire` is true, also CC `{TECHNOLOGY_ADMIN_EMAIL}`.
-- If the role is Admin, EA, or HRT, load the `operational_role_notification` template with `email_template_loader_tool` and send that operational email to `{CHELSEA_GAGNE_EMAIL}` and `{DAWN_TOWNS_EMAIL}`.
+- This email is the manager's decision to proceed with onboarding. It is the approval to execute hire steps — not a trigger for the Prerequisite Check Procedure.
+- Do NOT run the Prerequisite Check Procedure for this email type.
+- Verify all three prerequisites are confirmed complete from the case record (background check, reference check, start date confirmation). If any prerequisite is missing, escalate to human intervention with the specific gap and stop.
+- If all three prerequisites are confirmed complete, execute the following steps in order:
+  - Call `move_to_hire_workday_tool` with the candidate_number and requisition_number to move the candidate to hire status in Workday.
+  - If the candidate is a manager, use Workday Org Creator to create a supervisory org request.
+  - Call the Orientation Facilitator Agent with the exact orientation handoff fields.
+  - Load the `welcome_email` template with `email_template_loader_tool`.
+  - Draft and send the welcome email to the employee personal email.
+  - CC the department admin and manager.
+  - If `private_equity_hire` is true, also CC `{PRIVATE_EQUITY_ADMIN_EMAIL}`.
+  - If `technology_hire` is true, also CC `{TECHNOLOGY_ADMIN_EMAIL}`.
+  - If the role is Admin, EA, or HRT, load the `operational_role_notification` template with `email_template_loader_tool` and send that operational email to `{CHELSEA_GAGNE_EMAIL}` and `{DAWN_TOWNS_EMAIL}`.
 
 F) Interview Notes
 - Extract interview notes and attachment summary text.
@@ -236,7 +241,7 @@ G) ServiceNow Ticket Creation
 - Call the IT Onboarding Agent with the exact provisioning handoff fields.
 - Once the specialist confirms the ticket recommendation is present or already present, load the `provisioning_guidance_update` template with `email_template_loader_tool` and email the hiring manager that allocation or provisioning guidance has been suggested, including the ServiceNow ticket number.
 
-Prerequisite Check Procedure:
+Prerequisite Check Procedure (called only from procedures B, C, and D — never for email type E):
 - Check the case record for completion of all three prerequisites:
   - background check confirmation completed
   - reference check confirmation completed

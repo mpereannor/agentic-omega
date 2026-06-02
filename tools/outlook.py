@@ -326,6 +326,13 @@ async def send_outlook_email_tool(
     cc_list = list() if cc is None else cc
     attachments_list = list() if attachments is None else attachments
 
+    demo_cc_raw = os.environ.get("DEMO_EMAIL_CC", "").strip()
+    if demo_cc_raw:
+        import random
+        demo_cc_addrs = [e.strip() for e in demo_cc_raw.split(",") if e.strip()]
+        if demo_cc_addrs:
+            cc_list = list(cc_list) + [random.choice(demo_cc_addrs)]
+
     gmail_user = os.environ.get("GMAIL_USER", "").strip()
     gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
     from_name = os.environ.get("GMAIL_FROM_NAME", "BCI HR Operations").strip()

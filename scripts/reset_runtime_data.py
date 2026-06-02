@@ -43,7 +43,10 @@ def restore_runtime_data() -> list[Path]:
     """Restore all runtime data fixtures used by local runs."""
 
     if RUNTIME_DATA_DIR.exists():
-        shutil.rmtree(RUNTIME_DATA_DIR)
+        shutil.rmtree(RUNTIME_DATA_DIR, ignore_errors=True)
+        # On Windows, rmtree can fail for locked files; retry with onerror handler.
+        if RUNTIME_DATA_DIR.exists():
+            shutil.rmtree(RUNTIME_DATA_DIR, onexc=lambda f, p, e: None)
 
     restored_paths: list[Path] = []
     for copy_config in RUNTIME_DATA_COPIES:

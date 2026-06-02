@@ -51,7 +51,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.5;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -73,7 +73,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -110,8 +110,8 @@ body {
 .wf-node:not(:first-child) { border-left: none; }
 .wf-node:first-child { border-radius: 6px 0 0 6px; }
 .wf-node:last-child  { border-radius: 0 6px 6px 0; }
-.wf-node-label { font-size: 13px; font-weight: 600; color: var(--text); }
-.wf-node-sub   { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.wf-node-label { font-size: 16px; font-weight: 600; color: var(--text); }
+.wf-node-sub   { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
 
 .wf-node--active { border-color: var(--wire-active) !important; background: var(--accent-dim); }
 .wf-node--active .wf-node-label { color: var(--accent); }
@@ -120,7 +120,7 @@ body {
 
 .wf-node-tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   padding: 1px 5px;
   border-radius: 3px;
   border: 1px solid;
@@ -143,18 +143,18 @@ body {
   height: 2px;
 }
 .wf-card-num {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-dim);
   margin-bottom: 6px;
 }
 .wf-card-title {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 4px;
 }
 .wf-card-desc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -175,11 +175,11 @@ body {
 .wf-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 17px;
 }
 .wf-table th {
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -192,7 +192,7 @@ body {
   padding: 6px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
-  font-size: 14px;
+  font-size: 17px;
 }
 .wf-table tbody tr:last-child td { border-bottom: none; }
 .wf-table tbody tr:hover td { background: var(--bg-surface); }
@@ -206,14 +206,14 @@ body {
   padding: 7px 12px;
   border: 1px solid var(--border);
   background: var(--bg-card);
-  font-size: 14px;
+  font-size: 17px;
 }
 .wf-list-item:not(:first-child) { border-top: none; }
 .wf-list-item:first-child  { border-radius: 6px 6px 0 0; }
 .wf-list-item:last-child   { border-radius: 0 0 6px 6px; }
 .wf-list-item:only-child   { border-radius: 6px; }
 .wf-list-num {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-dim);
   min-width: 60px;
   flex-shrink: 0;
@@ -225,7 +225,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 16px;
   font-family: var(--mono);
   white-space: pre;
   overflow-x: auto;
@@ -244,7 +244,7 @@ body {
   padding: 10px 16px;
   border-radius: 6px;
   border: 1px solid;
-  font-size: 13px;
+  font-size: 16px;
   margin-bottom: 12px;
 }
 .wf-note--info  { border-color: rgba(0,180,197,0.3);    background: var(--accent-dim);         color: var(--text-muted); }
@@ -255,7 +255,7 @@ body {
 /* ── Severity badges ───────────────────────────────────────────────────────── */
 .badge {
   display: inline-block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 3px;
@@ -286,7 +286,7 @@ body {
   border-radius: 4px;
   padding: 5px 10px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -300,7 +300,7 @@ body {
   border-radius: 4px;
   padding: 5px 12px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 }
@@ -338,7 +338,7 @@ body {
   border-bottom: 2px solid transparent;
   color: var(--text-muted);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
   white-space: nowrap;
@@ -350,7 +350,7 @@ body {
   color: var(--accent);
 }
 .wf-tab-num {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-dim);
 }
 .wf-tab--active .wf-tab-num { color: var(--accent); }

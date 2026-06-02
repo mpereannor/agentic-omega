@@ -4,6 +4,7 @@ import Monitor from "./pages/Monitor";
 import Dashboard from "./pages/Dashboard";
 import Scenarios from "./pages/Scenarios";
 import AgentDesign from "./pages/AgentDesign";
+import HRWorkflow from "./pages/HRWorkflow";
 
 type Theme = "dark" | "light";
 
@@ -59,16 +60,19 @@ export default function App() {
         </span>
         <nav aria-label="Main navigation" style={{ display: "flex", gap: 6, alignItems: "center" }}>
           <NavLink to="/" end style={({ isActive }) => linkStyle(isActive)}>
-            Pipeline
+            Dashboard
           </NavLink>
-          <NavLink to="/dashboard" style={({ isActive }) => linkStyle(isActive)}>
-            Audit
+          <NavLink to="/pipeline" style={({ isActive }) => linkStyle(isActive)}>
+            Pipeline
           </NavLink>
           <NavLink to="/scenarios" style={({ isActive }) => linkStyle(isActive)}>
             Scenarios
           </NavLink>
           <NavLink to="/architecture" style={({ isActive }) => linkStyle(isActive)}>
             Architecture
+          </NavLink>
+          <NavLink to="/workflow" style={({ isActive }) => linkStyle(isActive)}>
+            Workflow
           </NavLink>
           <button
             onClick={toggleTheme}
@@ -92,10 +96,11 @@ export default function App() {
       </header>
       <main id="main-content" style={{ flex: 1 }}>
         <Routes>
-          <Route path="/"           element={<Monitor />} />
-          <Route path="/dashboard"  element={<Dashboard />} />
+          <Route path="/"           element={<Dashboard />} />
+          <Route path="/pipeline"   element={<Monitor />} />
           <Route path="/scenarios"     element={<Scenarios />} />
           <Route path="/architecture"  element={<AgentDesign />} />
+          <Route path="/workflow"      element={<HRWorkflow />} />
         </Routes>
       </main>
     </>

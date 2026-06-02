@@ -1,4 +1,4 @@
-import { useState, Fragment } from "react";
+import { useState } from "react";
 import "./AgentDesign.css";
 
 // ── Agent definitions ────────────────────────────────────────────────────────
@@ -997,222 +997,23 @@ function SevBadge({ sev }: { sev: string }) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function AgentDesign() {
-  const [policyOpen, setPolicyOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<"sentinel" | "hr">("sentinel");
-
   const hrToolCount = HR_TOOL_MODULES.reduce((n, m) => n + m.tools.length, 0);
 
   return (
     <div className="ad-page">
       {/* ── Header ── */}
       <div className="ad-header">
-        <div className="ad-header__eyebrow">ai sentinel — system design</div>
+        <div className="ad-header__eyebrow">hr onboarding — system design</div>
         <h1 className="ad-header__title">Agent Architecture</h1>
         <p className="ad-header__sub">
-          {activeTab === "sentinel"
-            ? "9 specialist agents · 37 tools · guardrails at every layer · OpenAI Agents SDK"
-            : "1 manager · 3 specialists · 4 excel agents · Workday · Outlook · Mintz · ServiceNow"}
+          1 manager · 3 specialists · 4 excel agents · Workday · Outlook · Mintz · ServiceNow
         </p>
       </div>
 
-      {/* ── Tab switcher ── */}
-      <div className="ad-tabs" role="tablist">
-        <button
-          className={`ad-tab${activeTab === "sentinel" ? " ad-tab--active" : ""}`}
-          role="tab"
-          aria-selected={activeTab === "sentinel"}
-          onClick={() => setActiveTab("sentinel")}
-        >
-          Sentinel Pipeline
-        </button>
-        <button
-          className={`ad-tab${activeTab === "hr" ? " ad-tab--active" : ""}`}
-          role="tab"
-          aria-selected={activeTab === "hr"}
-          onClick={() => setActiveTab("hr")}
-        >
-          HR Onboarding
-        </button>
-      </div>
-
       {/* ══════════════════════════════════════════════════════
-          SENTINEL TAB
+          HR ONBOARDING
           ══════════════════════════════════════════════════════ */}
-      {activeTab === "sentinel" && (
-        <>
-          {/* ── Sentinel Manager ── */}
-          <div className="ad-label">
-            <span>Orchestrator</span>
-          </div>
-          <div className="ad-manager">
-            <AgentCard agent={MANAGER} index={-1} />
-          </div>
-          <ManagerConnector />
-
-          {/* ── Event Pipeline ── */}
-          <div className="ad-label">
-            <span>Event Pipeline</span>
-          </div>
-          <div
-            className="ad-pipeline"
-            role="list"
-            aria-label="Event pipeline agents"
-          >
-            {PIPELINE.map((agent, i) => (
-              <Fragment key={agent.id}>
-                <div role="listitem">
-                  <AgentCard agent={agent} index={i} />
-                </div>
-                {i < PIPELINE.length - 1 && <Connector index={i} />}
-              </Fragment>
-            ))}
-          </div>
-
-          {/* ── Independent Agents ── */}
-          <div className="ad-divider">
-            <span>Independent</span>
-          </div>
-          <div className="ad-label">
-            <span>Scheduled &amp; On-demand</span>
-          </div>
-          <div
-            className="ad-independent"
-            role="list"
-            aria-label="Independent agents"
-          >
-            {INDEPENDENT.map((agent, i) => (
-              <div key={agent.id} role="listitem">
-                <AgentCard agent={agent} index={PIPELINE.length + i} />
-              </div>
-            ))}
-          </div>
-
-          {/* ── Tool Modules ── */}
-          <div className="ad-divider">
-            <span>Tools</span>
-          </div>
-          <div className="ad-label">
-            <span>Tool Registry — 11 modules · 37 functions · click to expand</span>
-          </div>
-          <div className="ad-tools-grid">
-            {TOOL_MODULES.map((mod, i) => (
-              <ToolModuleCard key={mod.id} mod={mod} index={i} />
-            ))}
-          </div>
-
-          {/* ── Guardrails ── */}
-          <div className="ad-divider">
-            <span>Guardrails</span>
-          </div>
-          <div className="ad-label">
-            <span>Input &amp; output validation at pipeline, agent, and tool layers</span>
-          </div>
-          <div className="ad-gr-groups">
-            {GUARDRAILS.map((group) => (
-              <div key={group.key}>
-                <div className="ad-gr-group__header">
-                  <span className="ad-gr-group__label">{group.label}</span>
-                  <span className="ad-gr-group__scope">{group.scope}</span>
-                </div>
-                <div className="ad-gr-row">
-                  {group.items.map((item, i) => (
-                    <GuardrailItemCard key={item.id} item={item} index={i} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* ── Evaluations ── */}
-          <div className="ad-divider">
-            <span>Evaluations</span>
-          </div>
-          <div className="ad-label">
-            <span>Automated quality measurement of pipeline traces</span>
-          </div>
-          <div className="ad-eval-card">
-            <div className="ad-eval-card__header">
-              <div>
-                <div className="ad-eval-card__name">{EVAL_JOB.name}</div>
-                <div className="ad-eval-meta">
-                  <span className="ad-eval-meta-chip">
-                    judge&nbsp;<span>{EVAL_JOB.judgeModel}</span>
-                  </span>
-                  <span className="ad-eval-meta-chip">
-                    dataset&nbsp;<span>{EVAL_JOB.dataset}</span>
-                  </span>
-                </div>
-              </div>
-              <div className="ad-eval-card__file">{EVAL_JOB.file}</div>
-            </div>
-            <div className="ad-eval-criteria">
-              {EVAL_JOB.criteria.map((c) => (
-                <div key={c.id} className="ad-eval-criterion">
-                  <div className="ad-eval-criterion__type">{c.type}</div>
-                  <div className="ad-eval-criterion__name">{c.name}</div>
-                  <div className="ad-eval-criterion__desc">{c.desc}</div>
-                  <span className="ad-eval-criterion__threshold">{c.threshold}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── Governance Policy ── */}
-          <div className="ad-policy">
-            <button
-              className="ad-policy-btn"
-              onClick={() => setPolicyOpen((v) => !v)}
-              aria-expanded={policyOpen}
-            >
-              <span
-                className={`ad-policy-btn__icon${
-                  policyOpen ? " ad-policy-btn__icon--open" : ""
-                }`}
-                aria-hidden="true"
-              >
-                ▶
-              </span>
-              Governance Policy Rules
-            </button>
-            <div
-              className={`ad-policy-body${policyOpen ? " ad-policy-body--open" : ""}`}
-            >
-              <table className="ad-policy-table">
-                <thead>
-                  <tr>
-                    <th>Rule</th>
-                    <th>Severity</th>
-                    <th>Action</th>
-                    <th>Decision</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {POLICY.map((r) => (
-                    <tr key={r.rule}>
-                      <td className="ad-policy-table__rule">{r.rule}</td>
-                      <td>
-                        <SevBadge sev={r.sev} />
-                      </td>
-                      <td>{r.action}</td>
-                      <td
-                        className={`ad-policy-table__dec ad-policy-table__dec--${r.decision.toLowerCase()}`}
-                      >
-                        {r.decision}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* ══════════════════════════════════════════════════════
-          HR ONBOARDING TAB
-          ══════════════════════════════════════════════════════ */}
-      {activeTab === "hr" && (
-        <>
+      <>
           {/* ── Manager Agent ── */}
           <div className="ad-label">
             <span>Orchestrator</span>
@@ -1326,8 +1127,7 @@ export default function AgentDesign() {
               ))}
             </div>
           </div>
-        </>
-      )}
+      </>
     </div>
   );
 }

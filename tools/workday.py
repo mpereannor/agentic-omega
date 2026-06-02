@@ -652,6 +652,83 @@ def _build_profile_attachment(
     )
 
 
+HCM_DATA_PATH = ROOT_DIR / "data" / "workday_hcm_mock.json"
+
+
+def _candidate_to_hcm_employee(candidate_data: dict[str, Any]) -> dict[str, Any]:
+    """Map a candidate dict to an HCM employee record shape."""
+    import uuid as _uuid
+
+    first_name = candidate_data.get("first_name", "")
+    last_name = candidate_data.get("last_name", "")
+    candidate_number = candidate_data.get("candidate_number", "")
+    manager_contact = candidate_data.get("manager") or {}
+    manager_name = manager_contact.get("name", "") if isinstance(manager_contact, dict) else ""
+    manager_parts = manager_name.split() if manager_name else []
+    emp_suffix = candidate_number.rsplit("-", 1)[-1] if "-" in candidate_number else _uuid.uuid4().hex[:4]
+
+    return {
+        "id": f"emp-{_uuid.uuid4().hex[:8]}",
+        "employeeNumber": f"EMP-{emp_suffix}",
+        "firstName": first_name,
+        "lastName": last_name,
+        "email": candidate_data.get("employee_personal_email", ""),
+        "workEmail": f"{first_name.lower()}.{last_name.lower()}@bci.ca",
+        "hireDate": candidate_data.get("confirmed_start_date") or candidate_data.get("date_of_hire", ""),
+        "employmentStatus": "active",
+        "department": {
+            "id": candidate_data.get("cost_center", ""),
+            "name": candidate_data.get("department_name", ""),
+            "code": candidate_data.get("cost_center", ""),
+        },
+        "jobPosition": {
+            "title": candidate_data.get("job_title", ""),
+            "level": candidate_data.get("job_level", ""),
+        },
+        "manager": {
+            "id": "",
+            "firstName": manager_parts[0] if manager_parts else "",
+            "lastName": " ".join(manager_parts[1:]) if len(manager_parts) > 1 else "",
+        },
+    }
+
+
+async def _create_hcm_employee(employee_data: dict[str, Any]) -> None:
+    """Push a new HCM employee to the Workday API and/or local mock data file."""
+    first = employee_data.get("firstName", "")
+    last = employee_data.get("lastName", "")
+
+    if _get_base_url():
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                r = await client.post(
+                    f"{_get_base_url()}/api/hcm/employees",
+                    json=employee_data,
+                    headers=_get_auth_headers(),
+                )
+                r.raise_for_status()
+            print(f"[Workday] HCM employee created via HTTP: {first} {last}")
+            return
+        except Exception as e:
+            print(f"[Workday WARNING] HTTP HCM employee creation failed, updating local file: {e}")
+
+    # Local fallback — write to source mock data file
+    if HCM_DATA_PATH.exists():
+        hcm_data = json.loads(HCM_DATA_PATH.read_text(encoding="utf-8"))
+        employees: list[dict[str, Any]] = hcm_data.setdefault("employees", [])
+        for emp in employees:
+            if emp.get("firstName") == first and emp.get("lastName") == last:
+                return  # already present
+        employees.append(employee_data)
+        dashboard: dict[str, Any] = hcm_data.setdefault("dashboard", {})
+        dashboard["headcount"] = len(employees)
+        dashboard["activeHeadcount"] = sum(
+            1 for e in employees if e.get("employmentStatus") == "active"
+        )
+        HCM_DATA_PATH.write_text(json.dumps(hcm_data, indent=2) + "\n", encoding="utf-8")
+        print(f"[Workday] HCM employee written to local file: {first} {last}")
+
+
 async def _http_read_candidate(
     candidate_number: str, requisition_number: str
 ) -> dict[str, Any]:
@@ -829,6 +906,64 @@ async def _http_decide_timesheet(
     return r.json()
 
 
+async def create_new_candidate_record(
+    template_candidate_number: str,
+    template_requisition_number: str,
+) -> tuple[str, str, dict[str, Any]]:
+    """Clone a template candidate with new auto-generated IDs.
+
+    Writes the new record to the runtime JSON file so agents can immediately
+    read it back. Returns (new_candidate_number, new_requisition_number, cloned_record_dict).
+    """
+    import copy as _copy
+
+    data, candidate_records_by_key = _load_candidate_records_data()
+
+    template_key = _build_candidate_key(template_candidate_number, template_requisition_number)
+    template = candidate_records_by_key.get(template_key)
+    if template is None:
+        raise ValueError(f"Template candidate {template_key!r} not found in workday data.")
+
+    c_nums: list[int] = []
+    r_nums: list[int] = []
+    for key in candidate_records_by_key:
+        c_part, _, r_part = key.partition("|")
+        try:
+            c_nums.append(int(c_part.rsplit("-", 1)[-1]))
+        except ValueError:
+            pass
+        try:
+            r_nums.append(int(r_part.rsplit("-", 1)[-1]))
+        except ValueError:
+            pass
+
+    next_c = max(c_nums, default=1000) + 1
+    next_r = max(r_nums, default=4100) + 1
+
+    c_prefix = template_candidate_number.rsplit("-", 1)[0]
+    r_prefix = template_requisition_number.rsplit("-", 1)[0]
+
+    new_candidate_number = f"{c_prefix}-{next_c}"
+    new_requisition_number = f"{r_prefix}-{next_r}"
+
+    new_record = _copy.deepcopy(template)
+    new_record["candidate_number"] = new_candidate_number
+    new_record["requisition_number"] = new_requisition_number
+    new_record["lifecycle_stage"] = None
+    new_record["lifecycle_status"] = None
+    new_record["candidate_profile_notes"] = []
+    new_record["candidate_profile_attachments"] = []
+
+    new_key = _build_candidate_key(new_candidate_number, new_requisition_number)
+    candidate_records_by_key[new_key] = new_record
+    _write_json_file(WORKDAY_CANDIDATE_DATA_PATH, data)
+
+    print(f"\n[Workday] New candidate record created: {new_key}")
+    print(f"  Name: {new_record.get('candidate_name', 'Unknown')}\n")
+
+    return new_candidate_number, new_requisition_number, new_record
+
+
 @function_tool
 async def read_candidate_details_workday_tool(
     candidate_number: Annotated[
@@ -853,8 +988,8 @@ async def read_candidate_details_workday_tool(
         try:
             data = await _http_read_candidate(candidate_number, requisition_number)
             return _normalize_candidate_record(data)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[Workday WARNING] read_candidate({candidate_number}/{requisition_number}) HTTP call failed, falling back to local JSON: {e}")
 
     _, candidate_records_by_key = _load_candidate_records_data()
     candidate_data = _get_candidate_record(
@@ -888,9 +1023,15 @@ async def move_to_hire_workday_tool(
     if _get_base_url():
         try:
             result_data = await _http_move_to_hire(candidate_number, requisition_number)
-            return WorkdayMoveToHireResult.model_validate(result_data)
-        except Exception:
-            pass
+            result = WorkdayMoveToHireResult.model_validate(result_data)
+            try:
+                employee_data = _candidate_to_hcm_employee(result_data)
+                await _create_hcm_employee(employee_data)
+            except Exception as _hcm_err:
+                print(f"[Workday WARNING] HCM employee creation failed (non-fatal): {_hcm_err}")
+            return result
+        except Exception as e:
+            print(f"[Workday WARNING] move_to_hire({candidate_number}/{requisition_number}) HTTP call failed, falling back to local JSON: {e}")
 
     data, candidate_records_by_key = _load_candidate_records_data()
     candidate_data = _get_candidate_record(
@@ -904,6 +1045,11 @@ async def move_to_hire_workday_tool(
     _write_json_file(WORKDAY_CANDIDATE_DATA_PATH, data)
 
     updated_candidate = _normalize_candidate_record(candidate_data)
+    try:
+        employee_data = _candidate_to_hcm_employee(candidate_data)
+        await _create_hcm_employee(employee_data)
+    except Exception as _hcm_err:
+        print(f"[Workday WARNING] HCM employee creation failed (non-fatal): {_hcm_err}")
     return WorkdayMoveToHireResult(status="moved_to_hire", candidate=updated_candidate)
 
 
@@ -957,8 +1103,8 @@ async def update_candidate_profile_tool(
                 candidate_number, requisition_number, note_text, author, attachment_dicts
             )
             return WorkdayCandidateProfileUpdateResult.model_validate(result_data)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[Workday WARNING] update_profile({candidate_number}/{requisition_number}) HTTP call failed, falling back to local JSON: {e}")
 
     data, candidate_records_by_key = _load_candidate_records_data()
     candidate_data = _get_candidate_record(

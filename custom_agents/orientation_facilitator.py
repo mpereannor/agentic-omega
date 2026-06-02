@@ -63,6 +63,7 @@ Rules:
 - Preserve existing event description text. Add the employee details without removing current roster entries.
 - For the calendar description entry, use this format unless the existing description clearly uses a better matching style: `First Last | Job Title | Department | Office Location | Manager: Manager Name`.
 - If one of those roster fields is missing, use the available fields only and do not invent the missing value.
+- Never use emoji or special Unicode characters in any text output, summaries, or tool call arguments.
 
 Procedure:
 1. Validate the handoff details and build the employee full name.

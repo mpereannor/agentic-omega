@@ -21,3 +21,9 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "integration: tests that require live HTTP endpoints (deselect with -m 'not integration')",
+]
